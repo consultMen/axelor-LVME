@@ -1,3 +1,16 @@
+# Déploiement prod LVME — gamme client (MIG_14, PROD_121) du 09/11/2026
+
+Déjà en prod : jusqu'à PROD_120 et MIG_13 (archive GESCOM du 09/11 déjà sur le serveur, avec ARTICLES_GAMME). Code à
+déployer (recompiler) : modèle GammeClient.
+
+1. **PC** : `git push origin main`
+2. **Serveur** : re-clone et build comme d'habitude ; `sudo systemctl stop axelor-tomcat`
+3. `cd ~/src/axelor-LVME && for f in livrables/migration/MIG_14_gamme_client.sql livrables/PROD_121_gamme_client.sql; do psql -U axelor -d axelor -v ON_ERROR_STOP=1 -f $f || break; done`
+   → MIG_14 : `25434 | 25434 | 874 | 1` ; PROD_121 : `2 | 3 | 1`.
+4. Bascule du war (avec `~/axelor-config.prod.properties`), `sudo systemctl start axelor-tomcat && sudo systemctl restart nginx`.
+
+---
+
 # Déploiement prod LVME — nouvelle archive GESCOM (MIG_00), sous-familles (MIG_11), banques et conditions des clients (MIG_12), historique des ventes (MIG_13), Historique prix rapide (PROD_120) du 09/11/2026
 
 Déjà en prod : jusqu'à PROD_119 et MIG_10. Code à déployer (recompiler) : champ Product.lvmeSousFamille ; champs client LVME (payeur, plafond, mode et

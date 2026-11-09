@@ -1,0 +1,25 @@
+<form name="lvme-gamme-client-search-form" title="Gamme client" model="com.axelor.utils.db.Wizard" width="large"
+  canNew="false" canSave="false" canCopy="false" canDelete="false">
+  <!-- LVME : gamme client de GESCOM (ARTICLES_GAMME, MIG_14), présentée comme Prix négociés (repères
+       css="lvme-ges-lots-verif" et "lvme-prix-negocie") : client, article ; liste en consultation -->
+  <panel name="filtresGammePanel" showTitle="false" colSpan="12">
+    <panel name="filtreClientPanel" colSpan="5" itemSpan="12" css="lvme-ges-lots-verif lvme-ges-cadre-gris">
+      <field name="$client" grid-view="lvme-client-selection-grid" title="Client" type="many-to-one"
+        target="com.axelor.apps.base.db.Partner" domain="self.isCustomer = true AND self.isContact = false"
+        canNew="false" canEdit="false" canView="false" placeholder="TOUS" onChange="action-lvme-gamme-client-refresh"/>
+      <field name="$produit" grid-view="lvme-article-selection-grid" title="Article" type="many-to-one"
+        target="com.axelor.apps.base.db.Product" canNew="false" canEdit="false" canView="false" placeholder="TOUS"
+        onChange="action-lvme-gamme-client-refresh"/>
+    </panel>
+    <panel name="filtreDatePanel" colSpan="5" itemSpan="12" css="lvme-ges-cadre-gris">
+      <field name="$dateDu" title="Entrée dans la gamme du" type="date"/>
+      <field name="$dateAu" title="au" type="date"/>
+    </panel>
+    <panel name="boutonsGammePanel" colSpan="2" itemSpan="12" css="lvme-prix-negocie">
+      <button name="lancerRechercheBtn" title="Lancer la recherche" icon="search" onClick="action-lvme-gamme-client-refresh"/>
+      <button name="fermerBtn" title="Fermer(F12)" icon="cancel" css="lvme-btn-ges-rouge" onClick="close"/>
+    </panel>
+  </panel>
+  <panel-dashlet name="gammeDashlet" title="Gamme client" showTitle="false" colSpan="12" height="500"
+    action="action-lvme-gamme-client-dashlet"/>
+</form>

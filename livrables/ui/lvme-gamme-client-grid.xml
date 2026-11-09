@@ -1,0 +1,15 @@
+<grid name="lvme-gamme-client-grid" title="Gamme client" model="com.axelor.apps.supplychain.db.GammeClient"
+  orderBy="client.name,product.code" canNew="false" canEdit="false" canDelete="false">
+  <!-- LVME : gamme client de GESCOM (ARTICLES_GAMME) : articles du client, prix de référence, prix de revient -->
+  <field name="client.partnerSeq" title="Client" width="85"/>
+  <field name="client.name" title="Nom" width="200"/>
+  <field name="product.code" title="Article" width="110"/>
+  <field name="designation" title="Désignation" width="250"/>
+  <field name="dateEntree" title="Date" width="85"/>
+  <field name="prixBrut" title="Prix brut" x-scale="2" width="75"/>
+  <field name="prixVente" title="Prix de vente" x-scale="2" width="80"/>
+  <field name="prixRevient" title="Prix de revient" x-scale="2" width="85"/>
+  <field name="quantite" title="Quantité" x-scale="2" width="80"/>
+  <field name="unite" title="Unité" width="55"/>
+  <field name="operateur" title="Opérateur" width="90"/>
+</grid>

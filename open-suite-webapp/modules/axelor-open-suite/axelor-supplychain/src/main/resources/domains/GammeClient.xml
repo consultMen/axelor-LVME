@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.4.xsd">
+
+  <module name="supplychain" package="com.axelor.apps.supplychain.db"/>
+
+  <!-- LVME : gamme client de GESCOM (ARTICLES_GAMME, MIG_14) : pour un client, les articles de sa gamme, la date
+    d'entrée dans la gamme, le prix de référence (brut, net), le prix de revient, la quantité et l'opérateur. Écran
+    « Gamme client » (menu Ventes). -->
+  <entity name="GammeClient" table="lvme_gamme_client" cacheable="false">
+    <many-to-one name="client" ref="com.axelor.apps.base.db.Partner" title="Client"/>
+    <many-to-one name="product" ref="com.axelor.apps.base.db.Product" title="Article"/>
+    <string name="designation" title="Désignation"/>
+    <date name="dateEntree" title="Date"/>
+    <decimal name="prixRevient" title="Prix de revient" precision="20" scale="4"/>
+    <decimal name="prixBrut" title="Prix brut" precision="20" scale="4"/>
+    <decimal name="remise1" title="Remise 1 (%)" precision="10" scale="2"/>
+    <decimal name="remise2" title="Remise 2 (%)" precision="10" scale="2"/>
+    <decimal name="prixVente" title="Prix de vente" precision="20" scale="4"/>
+    <decimal name="quantite" title="Quantité" precision="20" scale="3"/>
+    <string name="unite" title="Unité"/>
+    <string name="operateur" title="Opérateur"/>
+  </entity>
+
+</domain-models>

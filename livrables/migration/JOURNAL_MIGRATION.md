@@ -411,17 +411,36 @@ CLIENT_RESERV (239). Les morceaux sont regroupés en une table dans l'archive (`
 - 26 dates aberrantes corrigées avec l'année du n° d'arrivage : 22/06/2001 et 2002 (arrivages 21…, 22…) -> 2021 /
   2022 ; 29/07/2012 (arrivage 210772) -> 2021 ; 01/07/2033 (arrivages 20922, 30519) -> 2002 / 2003 (à confirmer).
 
+## 3 decies sexies. Étape 14 : gamme client et autres tables (`MIG_14_gamme_client.sql`, 09/11/2026)
+
+- ARTICLES_GAMME : gamme de chaque client (articles, date d'entrée dans la gamme, prix brut, prix de vente, prix de
+  revient, quantité, unité, opérateur) : 25 434 lignes, 874 clients, reprises à l'identique (aucune remise dans les
+  données) ; 1 article absent de GESCOM (code gardé dans la désignation) ; 8 dates « 2033 » -> 2003. Écran Ventes >
+  Gamme client.
+- BANQUE (14 comptes bancaires de LVME : CIC, ARKEA, Crédit Agricole, HSBC, Caisse d'Épargne, SMC, Société Générale,
+  et 7 comptes USD) : reportée à l'étape comptabilité (comptes 512…, journaux de banque). GESCOM ne garde que les
+  20 premiers caractères des IBAN (27 attendus) et les comptes USD n'en ont pas : IBAN complets à fournir.
+- ARRFLT (11 812 n° de lots flottants des arrivages) : 11 524 existent déjà comme lots (étape 05) ; le reste reste dans
+  l'archive. MISE_DISPO (155 247, journal des bons de mise à disposition frigo / transporteur) et SUPPR_CDE (28 789,
+  journal des lignes de commande supprimées) : gardés dans l'archive (consultables), non repris.
+- À identifier avec le client avant reprise : BL_ENTETE / BL_LIGNE (222 BL non facturés, 2019-2026, dont 42 de
+  réservation : commandes en cours ?) et CDE_LIGNE_RECEPT (235 commandes d'août-septembre 2026 absentes des
+  commandes reprises).
+
 ## 3 undecies. Tables GESCOM examinées, sans reprise nécessaire (30/10/2026)
 
 - REFDOUAN (217 références douanières par article) : déjà sur les fiches Produit (étape 01), toutes identiques
   (une référence vide dans GESCOM comme dans LVME).
 - GENCOD_ARTICLES (66) : copie exacte des familles d'articles, déjà reprises.
 - REMISE : 2 remises promotionnelles de janvier 2025, expirées.
-- Restent : BANQUE, BL_ENTETE / BL_LIGNE, MISE_DISPO, SUPPR_CDE, CDE_LIGNE_RECEPT, ARRFLT, ARTICLES_GAMME (exportées,
-  à analyser), CORRESP et ARTICLES_LOT_MVTS (à exporter), facturation et comptabilité.
+- Restent : BL_ENTETE / BL_LIGNE et CDE_LIGNE_RECEPT (à identifier), CORRESP et ARTICLES_LOT_MVTS (à exporter),
+  facturation et comptabilité (avec BANQUE).
 
 ## 4. Points ouverts à faire préciser par le client
 
+- **IBAN complets des 14 comptes bancaires de LVME** (GESCOM n'en garde que les 20 premiers caractères).
+- **BL non facturés (BL_ENTETE)** et **commandes CDE_LIGNE_RECEPT** : documents en cours à reprendre ? (ex. BL 11843
+  PROMOCASH TOULON RESERVATION du 04/08/2026 ; commande 26080533).
 - **207 numéros bancaires** de la forme « 0007602218-166030168897 » dans la fiche client GESCOM (colonne RIB) : ce ne
   sont pas des RIB français. Que sont-ils ? Et **GROUP_2** (codes 099, 101 à 107) : à quoi sert ce groupe ?
 - **225 coordonnées bancaires** dont la banque n'a pas de BIC connu : BIC à compléter (banque « BIC A COMPLETER »).
