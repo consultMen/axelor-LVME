@@ -1,12 +1,13 @@
-# Déploiement prod LVME — gamme client (MIG_14, PROD_121) du 09/11/2026
+# Déploiement prod LVME — gamme client (MIG_14, PROD_121), Commandes Clients rapide (PROD_122) du 10/11/2026
 
 Déjà en prod : jusqu'à PROD_120 et MIG_13 (archive GESCOM du 09/11 déjà sur le serveur, avec ARTICLES_GAMME). Code à
-déployer (recompiler) : modèle GammeClient.
+déployer (recompiler) : modèles GammeClient et CommandeClientLigne.
 
 1. **PC** : `git push origin main`
 2. **Serveur** : re-clone et build comme d'habitude ; `sudo systemctl stop axelor-tomcat`
-3. `cd ~/src/axelor-LVME && for f in livrables/migration/MIG_14_gamme_client.sql livrables/PROD_121_gamme_client.sql; do psql -U axelor -d axelor -v ON_ERROR_STOP=1 -f $f || break; done`
-   → MIG_14 : `25434 | 25434 | 874 | 1` ; PROD_121 : `2 | 3 | 1`.
+3. `cd ~/src/axelor-LVME && for f in livrables/migration/MIG_14_gamme_client.sql livrables/PROD_121_gamme_client.sql livrables/PROD_122_commandes_clients_lignes_rapide.sql; do psql -U axelor -d axelor -v ON_ERROR_STOP=1 -f $f || break; done`
+   → MIG_14 : `25434 | 25434 | 874 | 1` ; PROD_121 : `2 | 3 | 1` ; PROD_122 :
+   `com.axelor.apps.supplychain.db.CommandeClientLigne | <nombre de lignes>` (vue SQL : avant le démarrage).
 4. Bascule du war (avec `~/axelor-config.prod.properties`), `sudo systemctl start axelor-tomcat && sudo systemctl restart nginx`.
 
 ---

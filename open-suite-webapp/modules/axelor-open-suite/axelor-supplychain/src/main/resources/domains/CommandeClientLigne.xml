@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.4.xsd">
+
+  <module name="supplychain" package="com.axelor.apps.supplychain.db"/>
+
+  <!-- LVME : lignes de l'écran « Commandes Clients » (Cdes client / Lot et Cdes client / produit). Modèle en lecture
+    seule adossé à la vue SQL lvme_commande_client_ligne (sql/lvme_commande_client_ligne.sql). -->
+  <entity name="CommandeClientLigne" table="lvme_commande_client_ligne" cacheable="false">
+    <many-to-one name="saleOrderLine" ref="com.axelor.apps.sale.db.SaleOrderLine"
+      column="sale_order_line_id" title="Ligne de commande"/>
+    <many-to-one name="saleOrder" ref="com.axelor.apps.sale.db.SaleOrder"
+      column="sale_order_id" title="Commande"/>
+    <integer name="sequence" column="sequence" title="Ordre"/>
+    <string name="orderSeq" column="order_seq" title="N°"/>
+    <integer name="statusSelect" column="status_select" title="Statut"
+      selection="sale.order.status.select"/>
+    <date name="orderDate" column="order_date" title="Date Commande"/>
+    <date name="deliveryDate" column="delivery_date" title="Date Livraison"/>
+    <many-to-one name="client" ref="com.axelor.apps.base.db.Partner" column="client_id"
+      title="Client"/>
+    <string name="clientCode" column="client_code" title="Client"/>
+    <string name="clientName" column="client_name" title="Nom"/>
+    <many-to-one name="commercial" ref="com.axelor.auth.db.User" column="commercial_id"
+      title="Commercial"/>
+    <string name="commercialName" column="commercial_name" title="Commercial"/>
+    <many-to-one name="product" ref="com.axelor.apps.base.db.Product" column="product_id"
+      title="Produit"/>
+    <string name="productCode" column="product_code" title="Produit"/>
+    <string name="arrivages" column="arrivages" title="N° Arrivage"/>
+    <string name="lots" column="lots" title="N° Lot"/>
+    <decimal name="prixRevient" column="prix_revient" title="P.Rev Arrivage" precision="20"
+      scale="10"/>
+    <decimal name="price" column="price" title="Prix Vente" precision="20" scale="10"/>
+    <decimal name="prixRevientNet" column="prix_revient_net" title="P.Rev.Net" precision="20"
+      scale="10"/>
+    <decimal name="priceDiscounted" column="price_discounted" title="P.V. Net" precision="20"
+      scale="10"/>
+    <decimal name="subMarginRate" column="sub_margin_rate" title="% Marge" precision="20"
+      scale="2"/>
+    <decimal name="nbColis" column="nb_colis" title="Nb Colis" precision="20" scale="3"/>
+    <decimal name="poidsParColis" column="poids_par_colis" title="Pds/unités d'un Colis"
+      precision="20" scale="3"/>
+    <decimal name="qty" column="qty" title="Poids en kg" precision="20" scale="10"/>
+  </entity>
+
+</domain-models>
