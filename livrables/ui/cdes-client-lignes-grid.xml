@@ -23,5 +23,4 @@
   <field name="nbColis" title="Nb Colis" width="80"/>
   <field name="poidsParColis" title="Pds/unités d'un Colis" width="90"/>
   <field name="qty" title="Poids en kg" width="95"/>
-  <field name="saleOrderLine" hidden="true"/>
 </grid>

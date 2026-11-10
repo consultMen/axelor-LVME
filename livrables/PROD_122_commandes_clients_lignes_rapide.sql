@@ -4,7 +4,8 @@
 --   Axelor calcule les 16 colonnes calculées pour chaque ligne lue : 3 à 6 s par recherche (mesuré dans le
 --   navigateur, 403 797 lignes). Elle lit maintenant la vue lvme_commande_client_ligne (modèle CommandeClientLigne) :
 --   mêmes colonnes et mêmes valeurs, mêmes filtres ; 0,2 s pour la page, 1,4 s pour le total sur tout l'historique.
---   Le bouton en tête de ligne ouvre la ligne de commande (en consultation, comme le double-clic avant).
+--   Le bouton en tête de ligne ouvre la ligne de commande (en consultation, comme le double-clic avant ; l'id de la
+--   vue est celui de la ligne de commande : pas de colonne « ligne de commande », qui ferait relire chaque ligne).
 -- Prérequis : code avec le modèle CommandeClientLigne (recompiler). À lancer depuis la racine du dépôt, Tomcat arrêté
 -- et AVANT le premier démarrage du nouveau code (vue SQL), puis redémarrer. Source : livrables/ui/cdes-client-lignes-grid.xml.
 -- Relançable.
@@ -47,7 +48,7 @@ INSERT INTO meta_action (id, version, created_on, name, type, model, xml, home, 
   <view type="form" name="sale-order-line-form"/>
   <view-param name="popup" value="true"/>
   <view-param name="forceReadonly" value="true"/>
-  <context name="_showRecord" expr="eval: saleOrderLine?.id"/>
+  <context name="_showRecord" expr="eval: id"/>
 </action-view>', false, false, 0);
 
 COMMIT;
