@@ -33,6 +33,8 @@ def nom_table(fichier):
     base = re.sub(r'^(cce|ccd)_?[0-9]+[a-z]?$', r'\1', base)
     # HIS_VTE exporté en 5 morceaux (his-vtes1, his-vts2, his_vtes3… : orthographes variables)
     base = re.sub(r'^his_?vte?s?_?[0-9]+[a-z]?$', 'his_vte', base)
+    # COMPTA_ECR exporté en tranches d'identifiants (COMPTA_ECR_01..COMPTA_ECR_10)
+    base = re.sub(r'^compta_ecr_?[0-9]+$', 'compta_ecr', base)
     return NOMS.get(base, base)
 
 
