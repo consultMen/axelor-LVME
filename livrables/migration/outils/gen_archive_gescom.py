@@ -35,6 +35,8 @@ def nom_table(fichier):
     base = re.sub(r'^his_?vte?s?_?[0-9]+[a-z]?$', 'his_vte', base)
     # COMPTA_ECR exporté en tranches d'identifiants (COMPTA_ECR_01..COMPTA_ECR_10)
     base = re.sub(r'^compta_ecr_?[0-9]+$', 'compta_ecr', base)
+    # ARTICLES_LOT_MVTS exporté en tranches (ARTICLES_LOT_MVTS_01..05) ; ARTICLES_LOT_MVTSNEW reste à part
+    base = re.sub(r'^articles_lot_mvts_[0-9]+$', 'articles_lot_mvts', base)
     return NOMS.get(base, base)
 
 
