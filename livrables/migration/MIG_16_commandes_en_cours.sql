@@ -11,16 +11,18 @@
 --     (COMM1 / COMM2), adresse de livraison, conditions et mode de paiement, transporteur, % RFA, % commission,
 --     coût du port au kg, % frais de congélation, remise ; Réservation cochée si ETAT_CDE = 1 ; note interne :
 --     contact, téléphone, e-mail, saisie par, commande web, poids brut, colis, port, acompte, escompte ;
---   - ses lignes : article (TYPEART 1) ou texte (TYPEART 3, ligne de titre) ; quantité commandée, colis, poids colis,
+--   - ses lignes : article, ou texte (référence LIBRE, ligne de titre) ; quantité commandée, colis, poids colis,
 --     poids, prix de vente, prix net, remise, montant HT, prix de revient, taux commission / RFA, fournisseur ; lot et
 --     arrivage de la ligne ; TVA du client GESCOM (IMPUT_TVA : 5,5 % ; Corse 2,1 % ; exonéré 0 %) ;
 --   - un BL prévu (non réalisé) par commande, comme à la confirmation d'une commande LVME : lignes d'article avec leur
 --     lot, du frigo du lot vers LIVRAISON CLIENT ; ses colis comptent dans « Colis Rsv » / « Colis Cdés » des lots et
 --     le disponible. Le stock N'EST PAS modifié (il est déjà celui de GESCOM, MIG_05) ;
 --   - marge avec la formule LVME inchangée (comme MIG_06) : montant HT - P.R. Net x qté.
---   Montant des lignes = quantité commandée x prix net (comme le total GESCOM ; MONTV n'est pas tenu à jour) : total
---   5 526 005 € pour 5 533 456 € dans les en-têtes GESCOM (33 réservations anciennes dont le total d'en-tête n'est
---   plus égal à la somme de leurs lignes).
+--   Montant des lignes = quantité commandée x prix net, comme GESCOM (MONTV n'est pas tenu à jour). Total HT des
+--   commandes : 5 535 836 € (5 533 456 € dans les en-têtes GESCOM) : 196 commandes identiques ; 15 avec une remise
+--   facture (% Rem/Fact., reprise dans « Remise/Fact. ») : le total GESCOM est après remise, le total LVME avant (la
+--   remise s'applique à la facture) ; 11 dont le total d'en-tête GESCOM n'a pas été recalculé après une modification
+--   des quantités (réservations entamées, ex. CORSE MAREE 23010125 ; RELAIS D'OR IDF 26090210) ou arrondi de remise.
 -- Prérequis : MIG_00 (archive avec BL_ENTETE / BL_LIGNE), MIG_01 à MIG_06, MIG_10. Relançable : les commandes déjà
 -- reprises (même clé GESCOM) ne sont pas recréées.
 -- =====================================================================
@@ -120,15 +122,16 @@ CREATE INDEX ON mig_cde (cle);
 -- ---------- lignes ----------
 CREATE TEMP TABLE mig_ligne ON COMMIT DROP AS
 SELECT l.*, m.id AS commande, m.date_liv_cde, m.taux_tva, m.num,
-  btrim(l.typeart) AS genre,
-  CASE WHEN btrim(l.typeart) = '1' THEN a.id END AS article,
+  -- texte : référence LIBRE (TYPEART 3) ; les autres lignes sont des articles (TYPEART 1, ou 3 avec un code article)
+  CASE WHEN upper(btrim(coalesce(l.ref, ''))) IN ('', 'LIBRE') THEN '3' ELSE '1' END AS genre,
+  CASE WHEN upper(btrim(coalesce(l.ref, ''))) NOT IN ('', 'LIBRE') THEN a.id END AS article,
   coalesce(u.id, a.unit) AS unite_id,
   coalesce(gescom.num(l.qte_cdee), 0) AS qte,
   coalesce(gescom.num(l.prixvte), 0) AS prix_brut,
   coalesce(NULLIF(gescom.num(l.pvente), 0), gescom.num(l.prixvte), 0) AS prix_net,
   -- montant HT = quantité commandée x prix net, comme le total de la commande GESCOM (MONTV n'est pas recalculé
   -- quand la quantité d'une réservation change)
-  CASE WHEN btrim(l.typeart) = '3' THEN 0
+  CASE WHEN upper(btrim(coalesce(l.ref, ''))) IN ('', 'LIBRE') THEN 0
        ELSE round(coalesce(gescom.num(l.qte_cdee), 0)
                   * coalesce(NULLIF(gescom.num(l.pvente), 0), gescom.num(l.prixvte), 0), 2) END AS montant,
   fo.id AS fournisseur_id,

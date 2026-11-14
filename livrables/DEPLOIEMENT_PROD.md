@@ -10,7 +10,7 @@ Déjà en prod : jusqu'à PROD_120 et MIG_13. Code à déployer (recompiler) : m
    (MIG_15 : environ 3 minutes, ne pas interrompre)
    → MIG_14 : `25434 | 25434 | 874 | 1` ; MIG_15 : 4 lignes (factures / avoirs clients et fournisseurs) puis
    `37832 | 37832 | 194648 | 181190 | 0 | 0 | 0` ; MIG_16 :
-   `222 | 222 | 52 | 1178 | 1178 | 1166 | 199 | 5533456 | 5526005` ; PROD_121 : `2 | 3 | 1` ; PROD_122 :
+   `222 | 222 | 52 | 1178 | 1178 | 1173 | 204 | 5533456 | 5535836` ; PROD_121 : `2 | 3 | 1` ; PROD_122 :
    `com.axelor.apps.supplychain.db.CommandeClientLigne | <nombre de lignes>` (vue SQL : avant le démarrage).
 4. Bascule du war (avec `~/axelor-config.prod.properties`), `sudo systemctl start axelor-tomcat && sudo systemctl restart nginx`.
 
