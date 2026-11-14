@@ -7,10 +7,11 @@
 --   « Commande confirmée » (elles réservent déjà les colis des lots dans GESCOM).
 --   Reprise :
 --   - une commande client « Commande confirmée », non livrée, non facturée, par commande GESCOM : n° de commande GESCOM
---     (IDAGENCE, ex. 26090221), client, commercial, date de livraison, référence client (REFCDE), commentaire
---     (COMM1 / COMM2), adresse de livraison, conditions et mode de paiement, transporteur, % RFA, % commission,
---     coût du port au kg, % frais de congélation, remise ; Réservation cochée si ETAT_CDE = 1 ; note interne :
---     contact, téléphone, e-mail, saisie par, commande web, poids brut, colis, port, acompte, escompte ;
+--     (IDAGENCE, ex. 26090221), client, commercial, date de livraison, référence client (REFCDE), « Commentaire »
+--     de la fiche (COMM1 / COMM2), adresse de livraison, conditions et mode de paiement, transporteur, Port payé,
+--     % RFA, % commission, coût du port au kg, % frais de congélation, remise ; Réservation cochée si ETAT_CDE = 1 ;
+--     autres informations GESCOM en description : contact, téléphone, e-mail, saisie par, commande web, poids brut,
+--     colis, port, acompte, escompte ;
 --   - ses lignes : article, ou texte (référence LIBRE, ligne de titre) ; quantité commandée, colis, poids colis,
 --     poids, prix de vente, prix net, remise, montant HT, prix de revient, taux commission / RFA, fournisseur ; lot et
 --     arrivage de la ligne ; TVA du client GESCOM (IMPUT_TVA : 5,5 % ; Corse 2,1 % ; exonéré 0 %) ;
@@ -24,7 +25,8 @@
 --   remise s'applique à la facture) ; 11 dont le total d'en-tête GESCOM n'a pas été recalculé après une modification
 --   des quantités (réservations entamées, ex. CORSE MAREE 23010125 ; RELAIS D'OR IDF 26090210) ou arrondi de remise.
 -- Prérequis : MIG_00 (archive avec BL_ENTETE / BL_LIGNE), MIG_01 à MIG_06, MIG_10. Relançable : les commandes déjà
--- reprises (même clé GESCOM) ne sont pas recréées.
+-- reprises (même clé GESCOM) ne sont pas recréées ; leur commentaire, leur description et « Port payé » sont remis à
+-- jour (correction du 14/11/2026 : le commentaire GESCOM dans « Commentaire »).
 -- =====================================================================
 \set ON_ERROR_STOP on
 BEGIN;
@@ -96,6 +98,8 @@ SELECT btrim(e.idbl_entete) AS cle, coalesce(gescom.txt(e.idagence), 'CEC' || bt
   coalesce((SELECT gescom.num(i.taux_tva) FROM gescom.imput_tva i
             WHERE btrim(i.tva_client) = btrim(e.tva) AND btrim(i.tva_produit) = '4' LIMIT 1), 5.5) AS taux_tva,
   btrim(coalesce(e.etat_cde, '')) = '1' AS reservation,
+  -- « Commentaire » de la fiche commande (note interne LVME)
+  NULLIF(concat_ws(E'\n', gescom.txt(e.comm1), gescom.txt(e.comm2)), '') AS commentaire,
   NULLIF(concat_ws(E'\n',
     'Contact : ' || gescom.txt(e.nomresp), 'Tél. : ' || gescom.txt(e.tel), 'Portable : ' || gescom.txt(e.portable),
     'E-mail : ' || gescom.txt(e.ademail), 'Saisie par : ' || gescom.txt(e.gestionnaire),
@@ -121,6 +125,14 @@ ALTER TABLE mig_cde ADD COLUMN nouveau boolean;
 UPDATE mig_cde SET nouveau = (id IS NULL);
 UPDATE mig_cde SET id = nextval('sale_sale_order_seq') WHERE id IS NULL;
 CREATE INDEX ON mig_cde (cle);
+
+-- commandes déjà reprises : commentaire, description et Port payé comme pour les nouvelles
+UPDATE sale_sale_order s SET internal_note = m.commentaire, description = m.note_interne,
+  port_paye = btrim(coalesce(m.port_paye, '0')) = '1', version = s.version + 1
+FROM mig_cde m
+WHERE s.id = m.id AND NOT m.nouveau AND (s.internal_note IS DISTINCT FROM m.commentaire
+  OR s.description IS DISTINCT FROM m.note_interne
+  OR s.port_paye IS DISTINCT FROM (btrim(coalesce(m.port_paye, '0')) = '1'));
 
 -- ---------- lignes ----------
 CREATE TEMP TABLE mig_ligne ON COMMIT DROP AS
@@ -159,7 +171,7 @@ WHERE g.ligne_id = x.ligne_id;
 INSERT INTO sale_sale_order (id, version, created_on, import_id, import_origin, sale_order_seq, full_name, company,
   client_partner, invoiced_partner, delivered_partner, currency, status_select, sale_order_type_select, creation_date,
   order_date, confirmation_date_time, estimated_delivery_date, ex_tax_total, company_ex_tax_total, tax_total,
-  in_tax_total, external_reference, description, delivery_address_str, commercial, delivery_state,
+  in_tax_total, external_reference, port_paye, description, delivery_address_str, commercial, delivery_state,
   invoicing_state, template, in_ati, version_number, amount_invoiced, advance_total, discount_amount,
   price_before_global_discount, oneoff_sale, order_being_edited, manual_unblock, payment_condition, payment_mode,
   carrier_partner, tauxrfa, taux_commission, cout_port_kg, lvme_frais_congelation, remise_facture, internal_note,
@@ -167,14 +179,14 @@ INSERT INTO sale_sale_order (id, version, created_on, import_id, import_origin, 
 SELECT m.id, 0, now(), 'GESCOM-CEC-' || m.cle, 'GESCOM', m.num, m.num || ' - ' || coalesce(gescom.txt(m.libelle), ''),
   d.societe, m.client, m.client, m.client, d.euro, 3, 1, m.date_cde, m.date_cde, m.date_cde::timestamp, m.date_liv_cde,
   x.ht, x.ht, x.tva, x.ht + x.tva,
-  gescom.txt(m.refcde), NULLIF(concat_ws(E'\n', gescom.txt(m.comm1), gescom.txt(m.comm2)), ''),
+  gescom.txt(m.refcde), btrim(coalesce(m.port_paye, '0')) = '1', m.note_interne,
   NULLIF(concat_ws(E'\n', gescom.txt(m.libelle), gescom.txt(m.adr1), gescom.txt(m.adr2), gescom.txt(m.adr3),
     NULLIF(concat_ws(' ', gescom.txt(m.codp), gescom.txt(m.ville)), '')), ''),
   m.commercial_id, 1, 1, false, false, 1, 0, 0, 0, x.ht, false, false, false,
   m.condition_id, m.mode_id, m.transporteur_id, NULLIF(gescom.num(m.pourc_rfa), 0),
   coalesce(NULLIF(gescom.num(m.pourc_comm), 0), NULLIF(gescom.num(m.pourc_commiss), 0)),
   NULLIF(gescom.num(m.cout_port), 0), NULLIF(gescom.num(m.pourc_congelateur), 0), NULLIF(gescom.num(m.remmax), 0),
-  m.note_interne, 1, m.reservation, (SELECT main_address FROM base_partner WHERE id = m.client)
+  m.commentaire, 1, m.reservation, (SELECT main_address FROM base_partner WHERE id = m.client)
 FROM mig_cde m CROSS JOIN mig_def d
 CROSS JOIN LATERAL (SELECT coalesce(sum(g.montant), 0) AS ht,
                            coalesce(round(sum(g.montant * g.taux_tva / 100), 2), 0) AS tva
