@@ -37,6 +37,8 @@ def nom_table(fichier):
     base = re.sub(r'^compta_ecr_?[0-9]+$', 'compta_ecr', base)
     # ARTICLES_LOT_MVTS exporté en tranches (ARTICLES_LOT_MVTS_01..05) ; ARTICLES_LOT_MVTSNEW reste à part
     base = re.sub(r'^articles_lot_mvts_[0-9]+$', 'articles_lot_mvts', base)
+    # HIS_VTEOLD (ancienne copie de HIS_VTE) exporté en tranches (HIS_VTEOLD_1..3)
+    base = re.sub(r'^his_vteold_[0-9]+$', 'his_vteold', base)
     return NOMS.get(base, base)
 
 
