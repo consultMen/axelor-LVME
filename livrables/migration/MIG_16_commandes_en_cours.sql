@@ -104,6 +104,9 @@ SELECT btrim(e.idbl_entete) AS cle, coalesce(gescom.txt(e.idagence), 'CEC' || bt
     'Colis : ' || NULLIF(gescom.num(e.nb_colis), 0), 'Poids brut : ' || NULLIF(gescom.num(e.poidsb), 0),
     'Port : ' || NULLIF(gescom.num(e.port), 0), CASE WHEN btrim(e.port_paye) = '1' THEN 'Port payé' END,
     'Acompte : ' || NULLIF(gescom.num(e.acompte), 0), 'Escompte : ' || NULLIF(gescom.num(e.escompte), 0) || ' %',
+    -- transporteur absent de la table TRANSPORTEUR GESCOM (n° 50, 61, 64 : supprimés) : son n° dans la note
+    CASE WHEN tr.id IS NULL AND btrim(coalesce(e.notransporteur, '0')) NOT IN ('', '0')
+         THEN 'Transporteur GESCOM n° ' || btrim(e.notransporteur) || ' (absent de la table des transporteurs)' END,
     'Commande GESCOM en cours (BL_ENTETE ' || btrim(e.idbl_entete) || ')'), '') AS note_interne,
   (SELECT s.id FROM sale_sale_order s WHERE s.import_id = 'GESCOM-CEC-' || btrim(e.idbl_entete)) AS id,
   NULL::bigint AS bl_id
