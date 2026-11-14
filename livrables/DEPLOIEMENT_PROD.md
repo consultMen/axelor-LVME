@@ -1,15 +1,16 @@
-# Déploiement prod LVME — gamme client (MIG_14, PROD_121), Commandes Clients rapide (PROD_122), archive GESCOM facturation / comptabilité (MIG_00) et factures (MIG_15) du 12/11/2026
+# Déploiement prod LVME — gamme client (MIG_14, PROD_121), Commandes Clients rapide (PROD_122), archive GESCOM facturation / comptabilité (MIG_00), factures (MIG_15) et commandes en cours (MIG_16) du 14/11/2026
 
 Déjà en prod : jusqu'à PROD_120 et MIG_13. Code à déployer (recompiler) : modèles GammeClient et CommandeClientLigne.
 
 1. **PC** : `git push origin main` ; envoyer la nouvelle archive `MIG_00_archive_gescom.sql` (avec les tables de
-   facturation et de comptabilité exportées le 12/11) dans `/home/axelor/` (remplace l'ancienne).
+   facturation et de comptabilité, COMPTA_ECR et ARTICLES_LOT_MVTS, md5 041fd331…) dans `/home/axelor/` (remplace l'ancienne).
 2. **Serveur** : `pg_dump -U axelor -Fc axelor > ~/sauvegarde_avant_mig15_$(date +%F_%H%M).dump` ; re-clone et build
    comme d'habitude ; `sudo systemctl stop axelor-tomcat`
-3. `cd ~/src/axelor-LVME && psql -U axelor -d axelor -v ON_ERROR_STOP=1 -f ~/MIG_00_archive_gescom.sql && for f in livrables/migration/MIG_14_gamme_client.sql livrables/migration/MIG_15_factures.sql livrables/PROD_121_gamme_client.sql livrables/PROD_122_commandes_clients_lignes_rapide.sql; do psql -U axelor -d axelor -v ON_ERROR_STOP=1 -f $f || break; done`
+3. `cd ~/src/axelor-LVME && psql -U axelor -d axelor -v ON_ERROR_STOP=1 -f ~/MIG_00_archive_gescom.sql && for f in livrables/migration/MIG_14_gamme_client.sql livrables/migration/MIG_15_factures.sql livrables/migration/MIG_16_commandes_en_cours.sql livrables/PROD_121_gamme_client.sql livrables/PROD_122_commandes_clients_lignes_rapide.sql; do psql -U axelor -d axelor -v ON_ERROR_STOP=1 -f $f || break; done`
    (MIG_15 : environ 3 minutes, ne pas interrompre)
    → MIG_14 : `25434 | 25434 | 874 | 1` ; MIG_15 : 4 lignes (factures / avoirs clients et fournisseurs) puis
-   `37832 | 37832 | 194648 | 181190 | 0 | 0 | 0` ; PROD_121 : `2 | 3 | 1` ; PROD_122 :
+   `37832 | 37832 | 194648 | 181190 | 0 | 0 | 0` ; MIG_16 :
+   `222 | 222 | 52 | 1178 | 1178 | 1166 | 199 | 5533456 | 5526005` ; PROD_121 : `2 | 3 | 1` ; PROD_122 :
    `com.axelor.apps.supplychain.db.CommandeClientLigne | <nombre de lignes>` (vue SQL : avant le démarrage).
 4. Bascule du war (avec `~/axelor-config.prod.properties`), `sudo systemctl start axelor-tomcat && sudo systemctl restart nginx`.
 
