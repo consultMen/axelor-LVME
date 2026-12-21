@@ -167,6 +167,10 @@ WHERE s.id = x.sale_order AND s.import_id LIKE 'GESCOM-HVC-%' AND s.total_gross_
 ANALYZE sale_sale_order;
 ANALYZE sale_sale_order_line;
 
+-- mode de facturation « Standard » : sans lui, Axelor ne reprend pas la ligne sur la facture (PROD_126)
+UPDATE sale_sale_order_line SET invoicing_mode_select = 1
+ WHERE import_id LIKE 'GESCOM-HVL-%' AND invoicing_mode_select IS DISTINCT FROM 1;
+
 COMMIT;
 
 -- ---------- contrôle ----------

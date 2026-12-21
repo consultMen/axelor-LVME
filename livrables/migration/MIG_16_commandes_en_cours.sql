@@ -285,6 +285,10 @@ FROM (SELECT sale_order, sum(coalesce(company_ex_tax_total, 0)) AS ca,
       FROM sale_sale_order_line WHERE import_id LIKE 'GESCOM-CECL-%' GROUP BY sale_order) x
 WHERE s.id = x.sale_order AND s.import_id LIKE 'GESCOM-CEC-%' AND s.total_gross_margin IS DISTINCT FROM x.marge;
 
+-- mode de facturation « Standard » : sans lui, Axelor ne reprend pas la ligne sur la facture (PROD_126)
+UPDATE sale_sale_order_line SET invoicing_mode_select = 1
+ WHERE import_id LIKE 'GESCOM-CECL-%' AND invoicing_mode_select IS DISTINCT FROM 1;
+
 COMMIT;
 
 -- ---------- contrôle ----------

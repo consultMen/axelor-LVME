@@ -67,7 +67,9 @@ public class OrderLineTaxServiceImpl implements OrderLineTaxService {
 
   @Override
   public void computeTax(OrderLineTax orderLineTax, Currency currency) {
-    BigDecimal exTaxBase = orderLineTax.getExTaxBase().abs();
+    // LVME (recette) : base signée. La valeur absolue d'origine comptait la TVA d'une ligne négative
+    // (avoir commercial, remise) en positif : TVA et TTC de la commande faux. La facture garde le signe.
+    BigDecimal exTaxBase = orderLineTax.getExTaxBase();
     BigDecimal taxTotal = BigDecimal.ZERO;
     int currencyScale = currencyScaleService.getCurrencyScale(currency);
 
