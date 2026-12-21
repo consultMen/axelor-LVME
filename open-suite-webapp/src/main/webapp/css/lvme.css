@@ -183,7 +183,7 @@
 }
 [class*="_formView_"]:has(.lvme-cde-statut) [class*="_main_"] > [class*="_panel_"]:has([class*="_header_"] [class*="_column_"]) [class*="_hilite-warning_"] {
   background-color: #ffffc0 !important;
-  color: #000;
+  color: #000 !important; /* Axelor met le texte des cases « warning » en blanc (!important) : illisible sur jaune pâle */
 }
 [class*="_formView_"]:has(.lvme-cde-statut) [class*="_main_"] > [class*="_panel_"]:has([class*="_header_"] [class*="_column_"]) [class*="_hilite-yellow_"] {
   background-color: #ffff00 !important;
@@ -2105,4 +2105,16 @@ label.lvme-ges-totaux-titre {
   min-height: 0 !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
+}
+
+/* Recette (remarque n° 1) : le texte des boutons des fiches n'est jamais coupé par « … » ; s'il est trop long pour
+   la largeur du bouton, il passe sur deux lignes (Axelor le coupe sur une seule ligne, même au survol). */
+[class*="_formView_"] button [class*="_titleContent_"] {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.15;
+}
+[class*="_formView_"] button:has([class*="_titleContent_"]) {
+  height: auto !important;
 }
