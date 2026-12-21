@@ -1,5 +1,6 @@
 -- PROD_123 : corrections rapides d'ergonomie du cahier de recette (onglet « IA Remarques Tests »)
---   n° 2  : filtres de recherche encore en anglais (My Proposals, My Team Proposals, My Team Sales…)
+--   n° 2  : filtres de recherche encore en anglais (My Proposals, My Team Proposals, My Team Sales…),
+--           puis tous les menus restés en anglais (App, Call for tenders, Containers…)
 --   n° 18 : « Générer cmde fournisseur » depuis une commande client : la fenêtre de choix du fournisseur
 --           s'intitulait « Clients » (liste des clients) ; elle ouvre maintenant la liste « Fournisseurs » de LVME.
 --           Les fournisseurs proposés restent les mêmes (tiers fournisseurs de la société).
@@ -20,7 +21,25 @@ INSERT INTO lvme_trad VALUES
   ('All suppliers',             'Tous les fournisseurs'),
   ('Invoicing Blocking',        'Facturation bloquée'),
   ('Outsourcing purchases',     'Achats de sous-traitance'),
-  ('Standard purchases',        'Achats standards');
+  ('Standard purchases',        'Achats standards'),
+  -- menus encore en anglais (les noms de produits Wiki, Office 365, BI, LinkScript, BPM Studio… restent tels quels)
+  ('App',                       'Applications'),
+  ('All connector mappers',     'Tous les mappeurs de connecteurs'),
+  ('BPM Migration',             'Migration BPM'),
+  ('Call for tenders',          'Appels d''offres'),
+  ('Config',                    'Configuration'),
+  ('Containers',                'Conteneurs'),
+  ('CRON builder',              'Générateur de CRON'),
+  ('DMNs',                      'Tables de décision (DMN)'),
+  ('HoldBacks',                 'Retenues de garantie'),
+  ('iCalendars',                'Calendriers iCal'),
+  ('iEvents',                   'Événements iCal'),
+  ('Manager dashboard',         'Tableau de bord du responsable'),
+  ('Meta Permissions',          'Permissions des métadonnées'),
+  ('Routings',                  'Gammes'),
+  ('Template Rules',            'Règles de modèles'),
+  -- libellé de bouton resté en anglais sur les livraisons
+  ('Add stock move(s) to logistical form', 'Ajouter les livraisons au bordereau logistique');
 
 UPDATE meta_translation m SET message_value = t.valeur, version = COALESCE(m.version, 0) + 1
   FROM lvme_trad t
@@ -61,10 +80,11 @@ END $$;
 
 COMMIT;
 
--- Contrôles : 9 traductions ; la fenêtre de choix du fournisseur dans l'admin avec la liste Fournisseurs
-SELECT message_key, message_value FROM meta_translation
- WHERE language = 'fr' AND message_key IN ('My Proposals', 'My Team Proposals', 'My Team Sales', 'All clients',
-       'All prospects and clients', 'All suppliers', 'Invoicing Blocking', 'Outsourcing purchases', 'Standard purchases')
- ORDER BY 1;
+-- Contrôles : 0 menu visible resté en anglais (hors noms de produits) ; la fenêtre de choix du fournisseur
+SELECT count(*) AS menus_sans_traduction FROM (SELECT DISTINCT title FROM meta_menu
+ WHERE COALESCE(hidden, false) = false AND title IN ('App', 'All connector mappers', 'BPM Migration', 'Call for tenders',
+       'Config', 'Containers', 'CRON builder', 'DMNs', 'HoldBacks', 'iCalendars', 'iEvents', 'Manager dashboard',
+       'Meta Permissions', 'Routings', 'Template Rules')) m
+ WHERE NOT EXISTS (SELECT 1 FROM meta_translation t WHERE t.message_key = m.title AND t.language = 'fr');
 SELECT name, priority, position('lvme-fournisseur-selection-grid' IN xml) > 0 AS liste_fournisseurs
   FROM meta_view WHERE module IS NULL AND name = 'sale-order-generate-po-select-supplierpartner-form';
