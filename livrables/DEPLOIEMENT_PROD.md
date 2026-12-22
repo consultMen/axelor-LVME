@@ -14,6 +14,9 @@ Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
   « Modifier la commande », « Annuler la commande » (motif obligatoire, BL prévu annulé, colis libérés),
   « Remplacer par équivalent » sur la ligne. Contrôle attendu : `t | 4 | 2 | 9 | 1 | 1`.
   Code (même war) : LvmeAnnulationCommandeService (BL annulé sans le motif de la commande).
+- `livrables/PROD_135_mention_tva_clients_exoneres.sql` (remarque 21) : mention d'exonération de TVA
+  (art. 262 ter I / 262 I du CGI) recopiée sur les clients CEE et Export, pour qu'elle s'imprime en pied de
+  facture. Contrôle attendu : `CEE | n | n | 0` et `IE | n | n | 0`.
 
 ---
 
