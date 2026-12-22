@@ -78,10 +78,12 @@ public class LvmeAnnulationCommandeService {
     StockMoveService stockMoveService = Beans.get(StockMoveService.class);
     for (StockMove stockMove : bls(saleOrder)) {
       Integer statut = stockMove.getStatusSelect();
-      if (statut != null
-          && (statut == StockMoveRepository.STATUS_DRAFT
-              || statut == StockMoveRepository.STATUS_PLANNED)) {
-        stockMoveService.cancel(stockMove, cancelReason);
+      // le motif (type « commande client ») reste sur la commande : Axelor refuse un motif d'un autre
+      // type sur un BL (« Le type de motif d'annulation ne correspond pas avec le mouvement de stock »)
+      if (statut != null && statut == StockMoveRepository.STATUS_PLANNED) {
+        stockMoveService.cancel(stockMove);
+      } else if (statut != null && statut == StockMoveRepository.STATUS_DRAFT) {
+        stockMove.setStatusSelect(StockMoveRepository.STATUS_CANCELED);
       }
     }
 

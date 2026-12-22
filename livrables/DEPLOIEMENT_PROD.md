@@ -10,6 +10,10 @@ Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
 - `livrables/PROD_134_conditionnements_depuis_libelle.sql` : unités/colis, poids/colis et coef. net des
   conditionnements lus dans leur libellé (ne remplit que les cases vides). Contrôle attendu :
   `626 | 510 | 572 | 626` (aperçu : `PROD_134_apercu_conditionnements.csv`).
+- `livrables/PROD_127_annulation_remplacement_equivalent.sql` (remarque 4, testé en local le 23/12) :
+  « Modifier la commande », « Annuler la commande » (motif obligatoire, BL prévu annulé, colis libérés),
+  « Remplacer par équivalent » sur la ligne. Contrôle attendu : `t | 4 | 2 | 9 | 1 | 1`.
+  Code (même war) : LvmeAnnulationCommandeService (BL annulé sans le motif de la commande).
 
 ---
 
