@@ -1,3 +1,13 @@
+# Prochain déploiement prod LVME — corrections de recette (à compléter)
+
+Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
+- Code (recompiler le war) : « Générer cmde fournisseur » ne propose que les fournisseurs des produits
+  (remarque 18, SaleOrderController).
+- `livrables/PROD_133_filtre_conditionnements_achat.sql` : ligne d'achat, conditionnements de l'article
+  + case « Tous » (remarque 20). Relançable ; contrôle : `lvme-commande-achat-line-form | t | t`.
+
+---
+
 # Déploiement prod LVME — recette du 22/12/2026 (PROD_123 à PROD_132, sauf PROD_127)
 
 Déjà en prod : jusqu'à PROD_122 et MIG_16. Code à déployer (recompiler) :
