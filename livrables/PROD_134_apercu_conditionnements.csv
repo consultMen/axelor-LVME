@@ -1,0 +1,627 @@
+Code;Libellé;Unités/colis;Poids/colis (kg);Coef net;Remarque
+I30;( 2X15) 30KG I;2;30.000;1;rempli par le script
+S40;( 2X2)   4KG SA;2;4.000;1;rempli par le script
+Q03;( 2X2.5) 5KG BQ;2;5.000;1;rempli par le script
+S50;( 2X2.5) 5KG SA;2;5.000;1;rempli par le script
+I26;( 2X7) 14KG I;2;14.000;1;rempli par le script
+Q60;( 3X2)   6KG BQ;3;6.000;1;rempli par le script
+S60;( 3X2)   6KG SA;3;6.000;1;rempli par le script
+Q02;( 3X5)  15KG BQ;3;15.000;1;rempli par le script
+I22;( 3X5) 15KG I;3;15.000;1;rempli par le script
+I20;( 3X6.81) 20.43KG I;3;20.430;1;rempli par le script
+S26;( 3X7)    21KG SA;3;21.000;1;rempli par le script
+I21;( 3X7) 21KG I;3;21.000;1;rempli par le script
+I29;( 3X9)  27KG I;3;27.000;1;rempli par le script
+I25;( 3X9.08) 27.24KG I;3;27.240;1;rempli par le script
+S41;( 4X1)   4KG SA;4;4.000;1;rempli par le script
+S10;( 4X15LB) 27.24KG SA;4;27.240;1;rempli par le script
+S78;( 4X2)   8KG SA;4;8.000;1;rempli par le script
+S09;( 4X6)    24KG SA;4;24.000;1;rempli par le script
+I24;( 4X6) 24KG I;4;24.000;1;rempli par le script
+I27;( 4X6.81) 27.24KG I;4;27.240;1;rempli par le script
+I28;( 4X7)  28KG I;4;28.000;1;rempli par le script
+Q40;( 5X1)   5KG BQ;5;5.000;1;rempli par le script
+S51;( 5X1)   5KG SA;5;5.000;1;rempli par le script
+Q30;( 5X2)  10KG BQ;5;10.000;1;rempli par le script
+SO2;( 5X2) 10KG SA;5;10.000;1;rempli par le script
+Q61;( 6X1)   6KG BQ;6;6.000;1;rempli par le script
+S61;( 6X1)   6KG SA;6;6.000;1;rempli par le script
+S18;( 6X1.816)10.89KG S;6;10.890;1;rempli par le script
+S20;( 6X2)    12KG SA;6;12.000;1;rempli par le script
+Q20;( 6X2)  12KG BQ;6;12.000;1;rempli par le script
+SO1;( 6x970G) 5.82KG;6;5.820;1;rempli par le script
+S70;( 7X1)   7KG SA;7;7.000;1;rempli par le script
+Q80;( 8X1)   8KG BQ;8;8.000;1;rempli par le script
+S79;( 8X1)   8KG SA;8;8.000;1;rempli par le script
+S39;( 8X1.5)  12KG SAC;8;12.000;1;rempli par le script
+Q82;( 8x185G)BQ;8;1.480;1;rempli par le script
+S29;( 8X2)    16KG SA;8;16.000;1;rempli par le script
+S42;( 8X500) 4KG SA;8;4.000;1;rempli par le script
+S05;( 9X1)     9KG SA;9;9.000;1;rempli par le script
+SA0;(1.8X9) 16.2 KG 90P.;;16.200;1;rempli par le script
+S07;(10X1)    10KG SA;10;10.000;1;rempli par le script
+B12;(10X1)   10KG B;10;10.000;1;rempli par le script
+T03;(10X1)   10KG BT;10;10.000;1;rempli par le script
+Q31;(10X1)  10KG BQ;10;10.000;1;rempli par le script
+SO3;(10X1) 10KG SA;10;10.000;1;rempli par le script
+S03;(10X1.01KG) 10.10KG;10;10.100;1;rempli par le script
+T56;(10X1.05) 10.5KG BTE;10;10.500;1;rempli par le script
+T26;(10X1.2) 12KG BT;10;12.000;1;rempli par le script
+S30;(10X1.5)  15KG SA;10;15.000;1;rempli par le script
+B52;(10X1.8)18KG B;10;18.000;1;rempli par le script
+T98;(10X1.816) 18.16KG;10;18.160;1;rempli par le script
+T81;(10X2)   20KG BT;10;20.000;1;rempli par le script
+B60;(10X2) 20KG B;10;20.000;1;rempli par le script
+S57;(10x250) 2.5 kg SA;10;2.500;1;rempli par le script
+T43;(10X400) 4KG BT;10;4.000;1;rempli par le script
+S43;(10X400) 4KG SA;10;4.000;1;rempli par le script
+Q41;(10X500) 5KG BQ;10;5.000;1;rempli par le script
+T52;(10X500) 5KG BT;10;5.000;1;rempli par le script
+S52;(10X500) 5KG SA;10;5.000;1;rempli par le script
+SC0;(10X50PIECE-1.250) 12.5 KG;10;12.500;1;rempli par le script
+Q43;(10x600) 6KG BQ;10;6.000;1;rempli par le script
+S62;(10X600) 6KG SA;10;6.000;1;rempli par le script
+S80;(10X800)  8KG SA;10;8.000;1;rempli par le script
+S98;(10X825) 8.25KG SA;10;8.250;1;rempli par le script
+S95;(10X850) 8.50KG SA;10;8.500;1;rempli par le script
+S90;(10X900) 9KG SA;10;9.000;1;rempli par le script
+T19;(11X1)   11KG BT;11;11.000;1;rempli par le script
+UB6;(12 X 750G) 9KG SA;12;9.000;1;rempli par le script
+S17;(120X100G) 12KG;120;12.000;1;rempli par le script
+T21;(12X1)   12KG BT;12;12.000;1;rempli par le script
+B07;(12X1)  12KG B;12;12.000;1;rempli par le script
+Q21;(12X1)  12KG BQ;12;12.000;1;rempli par le script
+S21;(12X1) 12KG SA;12;12.000;1;rempli par le script
+T97;(12X2) 24KG;12;24.000;1;rempli par le script
+T55;(12X450) 5.40KG BT;12;5.400;1;rempli par le script
+S94;(12X450) 5.40KG SA;12;5.400;1;rempli par le script
+Q06;(12x500) 6KG BQ (SV);12;6.000;1;rempli par le script
+T62;(12X500) 6KG BT;12;6.000;1;rempli par le script
+S63;(12X500) 6KG SA;12;6.000;1;rempli par le script
+S47;(12X750) 9 KG SA;12;9.000;1;rempli par le script
+S99;(12X800) 9.6KG SA;12;9.600;1;rempli par le script
+S08;(12X850)  10.2KG SA;12;10.200;1;rempli par le script
+S36;(13X1)    13KG SAC;13;13.000;1;rempli par le script
+S35;(14X1)    14KG SA;14;14.000;1;rempli par le script
+S71;(14X500) 7KG SA;14;7.000;1;rempli par le script
+S92;(14X700) 9.80KG SA;14;9.800;1;rempli par le script
+SB7;(15 X 6 pieces) 7.2KG;15;7.200;1;rempli par le script
+SB8;(15 X 6 pieces) 9KG;15;9.000;1;rempli par le script
+S31;(15X1)    15KG SA;15;15.000;1;rempli par le script
+B02;(15X1)  15KG B;15;15.000;1;rempli par le script
+Q01;(15X1)  15KG BQ;15;15.000;1;rempli par le script
+T95;(15X1)  15KG BT;15;15.000;1;rempli par le script
+S64;(15X400) 6KG SA;15;6.000;1;rempli par le script
+S28;(16X1)    16KG SA;16;16.000;1;rempli par le script
+T94;(16X1)   16KG BT;16;16.000;1;rempli par le script
+B03;(16X1)  16KG B;16;16.000;1;rempli par le script
+S46;(16X1)  16KG SA;16;16.000;1;rempli par le script
+T44;(16X250) 4KG BT;16;4.000;1;rempli par le script
+S44;(16X250) 4KG SA;16;4.000;1;rempli par le script
+S81;(16X500)  8KG SA;16;8.000;1;rempli par le script
+T72;(16X500) 8KG BT;16;8.000;1;rempli par le script
+UU7;(17X600)  10.2KG;17;10.200;1;rempli par le script
+S38;(18X1)    18KG SAC;18;18.000;1;rempli par le script
+B51;(18X1) 18KG B;18;18.000;1;rempli par le script
+B17;(1X10)   10KG B;1;10.000;1;rempli par le script
+B25;(1X2)     2KG B;1;2.000;1;rempli par le script
+B26;(1X5)     5KG B;1;5.000;1;rempli par le script
+B69;(1X7.5) 7.5KG B;1;7.500;1;rempli par le script
+S06;(20X1)    20KG SA;20;20.000;1;rempli par le script
+T80;(20X1)   20KG BT;20;20.000;1;rempli par le script
+B74;(20X1) 20KG B;20;20.000;1;rempli par le script
+Q23;(20X1) 20KG BQ;20;20.000;1;rempli par le script
+B79;(20x185G);20;3.700;1;rempli par le script
+S45;(20X200) 4KG SA;20;4.000;1;rempli par le script
+T53;(20X250) 5KG BT;20;5.000;1;rempli par le script
+S55;(20X250) 5KG SA;20;5.000;1;rempli par le script
+S53;(20X250) 5KG SA;20;5.000;1;rempli par le script
+Q33;(20x400) 8KG BQ S/V;20;8.000;1;rempli par le script
+T73;(20X400) 8KG BT;20;8.000;1;rempli par le script
+S91;(20X450) 9KG SA;20;9.000;1;rempli par le script
+T04;(20X500) 10KG BT;20;10.000;1;rempli par le script
+SO4;(20X500) 10KG SA;20;10.000;1;rempli par le script
+Q32;(20X500)10KG BQ;20;10.000;1;rempli par le script
+Q24;(20x600) 12KG BQ;20;12.000;1;rempli par le script
+B78;(21X1) 21KG;21;21.000;1;rempli par le script
+S56;(22X250) 5.5KG SA;22;5.500;1;rempli par le script
+S65;(24X250) 6KG SA;24;6.000;1;rempli par le script
+S68;(24X400) 9.6KG SA;24;9.600;1;rempli par le script
+SO8;(24X454) 10.89KG SA;24;10.890;1;rempli par le script
+S22;(24X500)  12KG SA;24;12.000;1;rempli par le script
+T22;(24X500) 12KG BT;24;12.000;1;rempli par le script
+Q22;(24X500)12KG BQ;24;12.000;1;rempli par le script
+S54;(25X200) 5KG SA;25;5.000;1;rempli par le script
+UA9;(25X375 G) 25 SACS;25;9.375;1;rempli par le script
+T05;(25X400) 10KG BT;25;10.000;1;rempli par le script
+SO5;(25X400) 10KG SA;25;10.000;1;rempli par le script
+S72;(28X250) 7KG SA;28;7.000;1;rempli par le script
+B22;(2X1)     2KG B;2;2.000;1;rempli par le script
+T30;(2X1)    2KG BT;2;2.000;1;rempli par le script
+B61;(2X10) 20KG B;2;20.000;1;rempli par le script
+B63;(2X11KG) 22KG;2;22.000;1;rempli par le script
+B77;(2X12) 24KG B;2;24.000;1;rempli par le script
+T40;(2X2)    4KG BT;2;4.000;1;rempli par le script
+B40;(2X2)   4KG B;2;4.000;1;rempli par le script
+B30;(2X2.5)   5KG B;2;5.000;1;rempli par le script
+T50;(2X2.5)  5KG BT;2;5.000;1;rempli par le script
+B27;(2X3)     6KG B;2;6.000;1;rempli par le script
+B09;(2X5)   10KG B;2;10.000;1;rempli par le script
+I05;(2x5) 10KG ITLVD;2;10.000;1;rempli par le script
+SO9;(2X5) 10KG SA;2;10.000;1;rempli par le script
+B23;(2X6)    12KG B;2;12.000;1;rempli par le script
+B19;(2X6.5)  13KG B;2;13.000;1;rempli par le script
+B45;(2X7)  14KG B;2;14.000;1;rempli par le script
+B47;(2X7.5)15KG B;2;15.000;1;rempli par le script
+B04;(2X8)   16KG B;2;16.000;1;rempli par le script
+S66;(30X200) 6KG SA;30;6.000;1;rempli par le script
+S88;(30X250G) 7.5KG;30;7.500;1;rempli par le script
+S74;(30X380) 11.4KG SA;30;11.400;1;rempli par le script
+S23;(30X400)  12KG SA;30;12.000;1;rempli par le script
+T23;(30X400) 12KG BT;30;12.000;1;rempli par le script
+S32;(30X500)  15KG SA;30;15.000;1;rempli par le script
+S82;(32X250)  8KG SA;32;8.000;1;rempli par le script
+T74;(32X250) 8KG BT;32;8.000;1;rempli par le script
+S73;(35X200) 7KG SA;35;7.000;1;rempli par le script
+S87;(36X500) 18KG SA;36;18.000;1;rempli par le script
+S59;(3X1)   3KG SA;3;3.000;1;rempli par le script
+B64;(3X15LBS) 20.43KG B;3;20.430;1;rempli par le script
+B20;(3X2)     6KG B;3;6.000;1;rempli par le script
+T60;(3X2)    6KG BT;3;6.000;1;rempli par le script
+T39;(3X2)    6KG BT;3;6.000;1;rempli par le script
+B68;(3X2.5) 7.5KG B;3;7.500;1;rempli par le script
+B70;(3X20LBS)27.24KG B;3;27.240;1;rempli par le script
+B42;(3X4) 12KG;3;12.000;1;rempli par le script
+B82;(3x4KG) 12 KG BRUT;3;12.000;1;rempli par le script
+B50;(3X6)  18KG B;3;18.000;1;rempli par le script
+B65;(3X7)  21KG B;3;21.000;1;rempli par le script
+B67;(3X7.5)22.5KG B;3;22.500;1;rempli par le script
+S83;(40X200)  8KG SA;40;8.000;1;rempli par le script
+T75;(40X200) 8KG BT;40;8.000;1;rempli par le script
+T06;(40X250) 10KG BT;40;10.000;1;rempli par le script
+SO6;(40X250) 10KG SA;40;10.000;1;rempli par le script
+S85;(40X250) 10KG SA;40;10.000;1;rempli par le script
+S24;(40X300)  12KG SA;40;12.000;1;rempli par le script
+S84;(40X400) 16KG SA;40;16.000;1;rempli par le script
+S19;(40X500)  20KG SA;40;20.000;1;rempli par le script
+S25;(48X250)  12KG SA;48;12.000;1;rempli par le script
+T24;(48X250) 12KG BT;48;12.000;1;rempli par le script
+T41;(4X1)    4KG BT;4;4.000;1;rempli par le script
+B41;(4X1)   4KG B;4;4.000;1;rempli par le script
+Q42;(4X1.35) 5.4KG BQ;4;5.400;1;rempli par le script
+T64;(4X1.5) 6KG;4;6.000;1;rempli par le script
+T63;(4X1.6)  6.4KG BT;4;6.400;1;rempli par le script
+B71;(4X16.5LBS) 30KG B;4;30.000;1;rempli par le script
+B32;(4X2)     8KG B;4;8.000;1;rempli par le script
+T70;(4X2)    8KG BT;4;8.000;1;rempli par le script
+T01;(4X2.5)  10KG BT;4;10.000;1;rempli par le script
+B10;(4X2.5) 10KG B;4;10.000;1;rempli par le script
+T27;(4X3)    12KG BT;4;12.000;1;rempli par le script
+S16;(4X3) 12KG;4;12.000;1;rempli par le script
+T93;(4X4.54) 18.16KG BT;4;18.160;1;rempli par le script
+T82;(4X5)    20KG BT;4;20.000;1;rempli par le script
+T91;(4X6)    24KG BT;4;24.000;1;rempli par le script
+B66;(4X6)  24KG B;4;24.000;1;rempli par le script
+B76;(4X7)  28KG B;4;28.000;1;rempli par le script
+B72;(4X7.5)30KG B;4;30.000;1;rempli par le script
+B75;(4X7.5)30KG B;4;30.000;1;rempli par le script
+S11;(50LB) 22.70KG SA;;22.700;1;rempli par le script
+T07;(50X200) 10KG BT;50;10.000;1;rempli par le script
+SO7;(50X200) 10KG SA;50;10.000;1;rempli par le script
+B15;(5LBSX1)  2.27KG B;;2.270;1;rempli par le script
+B31;(5X1)     5KG B;5;5.000;1;rempli par le script
+T51;(5X1)    5KG BT;5;5.000;1;rempli par le script
+B11;(5X2)    10KG B;5;10.000;1;rempli par le script
+T02;(5X2)    10KG BT;5;10.000;1;rempli par le script
+BL2;(5X2.27)11.35KG BLOC;5;11.350;1;rempli par le script
+B62;(5X4)  20KG B;5;20.000;1;rempli par le script
+UG1;(6 X 20 PIECES)  8.4 KG;6;8.400;1;rempli par le script
+B39;(6 X1.8kg) 8.64 kg;6;8.640;1;rempli par le script
+S67;(60X100) 6KG SA;60;6.000;1;rempli par le script
+S27;(60X200)  12KG SA;60;12.000;1;rempli par le script
+T25;(60X200) 12KG BT;60;12.000;1;rempli par le script
+S33;(60X250)  15KG SA;60;15.000;1;rempli par le script
+B38;(6X 1.8 KG) 7.56KG;6;7.560;1;rempli par le script
+B37;(6X 1.8KG) 6.48 KG;6;6.480;1;rempli par le script
+B21;(6X1)     6KG B;6;6.000;1;rempli par le script
+T61;(6X1)    6KG BT;6;6.000;1;rempli par le script
+B84;(6x1.17g)7.02kg BLOC;6;7.020;1;rempli par le script
+B18;(6X1.2)   7.2KG B;6;7.200;1;rempli par le script
+Q81;(6X1.35) 8.1KG BQ;6;8.100;1;rempli par le script
+B85;(6x1.40k)8.40kg BLOC;6;8.400;1;rempli par le script
+B16;(6X1.5)   9KG B;6;9.000;1;rempli par le script
+T79;(6X1.5)  9KG BT;6;9.000;1;rempli par le script
+B08;(6X1.8) 10.80KG B;6;10.800;1;rempli par le script
+B13;(6X1.816)10.896KG;6;10.896;1;rempli par le script
+B24;(6X2)    12KG B;6;12.000;1;rempli par le script
+T20;(6X2)    12KG BT;6;12.000;1;rempli par le script
+B06;(6X2)   12KG B;6;12.000;1;rempli par le script
+B29;(6X2) 12KG BRUT;6;12.000;1;rempli par le script
+B05;(6X2.27)13.62KG B;6;13.620;1;rempli par le script
+B01;(6X2.5) 15KG B;6;15.000;1;rempli par le script
+T96;(6X2.8) 16.8KG BT;6;16.800;1;rempli par le script
+B73;(6X5)  30KG B;6;30.000;1;rempli par le script
+S58;(6X500G) 3KG SACHET;6;3.000;1;rempli par le script
+S37;(6x5LBS) 13.620KG;6;13.620;1;rempli par le script
+S34;(75X200)  15KG SA;75;15.000;1;rempli par le script
+B28;(7X1)     7KG B;7;7.000;1;rempli par le script
+T69;(7X1)    7KG BT;7;7.000;1;rempli par le script
+T89;(7X2)    14KG BT;7;14.000;1;rempli par le script
+B46;(7X2)  14KG B;7;14.000;1;rempli par le script
+B35;(8X1)     8 KG BLOC;8;8.000;1;rempli par le script
+T71;(8X1)    8KG BT;8;8.000;1;rempli par le script
+T28;(8X1.5)  12KG BT;8;12.000;1;rempli par le script
+B33;(8x1.5KG);8;1.500;1;rempli par le script
+T92;(8X2)    16KG BT;8;16.000;1;rempli par le script
+B48;(8X2)  16KG B;8;16.000;1;rempli par le script
+SB9;(8X50 PIÈCES-1.4KG) 11.20KG;8;11.200;1;rempli par le script
+SB5;(8X50 pièces-1.5KG) 12 KG;8;12.000;1;rempli par le script
+SB6;(8X50 PIECES-1.7) 13.60KG;8;13.600;1;rempli par le script
+T42;(8X500)  4KG BT;8;4.000;1;rempli par le script
+Q04;(8X500) 4KG BQ;8;4.000;1;rempli par le script
+Q05;(8X800) 6.4KG BQ;8;6.400;1;rempli par le script
+T14;(9X1.6)  14.4KG BT;9;14.400;1;rempli par le script
+T13;(9x1KG)  9KG BOITE;9;9.000;1;rempli par le script
+T90;(9X2)    18KG BT;9;18.000;1;rempli par le script
+B54;(9X2)  18KG B;9;18.000;1;rempli par le script
+I10;10 KG ITLVD;;10.000;1;rempli par le script
+P01;10 PCS X275G;10;2.750;1;rempli par le script
+P00;10 PCS X300G;10;3.000;1;rempli par le script
+P10;10 PCS X400G;10;4.000;1;rempli par le script
+P05;10 PCS X500G;10;5.000;1;rempli par le script
+UT2;10 x 750 g sac;10;7.500;1;rempli par le script
+B36;10 x 900 G BLOC;10;9.000;1;rempli par le script
+V38;10.80 KG VRAC;;10.800;1;rempli par le script
+B56;10.8KG B;;10.800;1;rempli par le script
+V05;10KG  VRAC;;10.000;1;rempli par le script
+B55;10KG B;;10.000;1;rempli par le script
+B81;10KG BRUT;;10.000;1;rempli par le script
+P02;10PCS X 350G;10;3.500;1;rempli par le script
+U85;10X100G -plateau;10;1.000;1;rempli par le script
+U79;10X250G -pieces;10;2.500;1;rempli par le script
+UO9;10x300G;10;3.000;1;rempli par le script
+U74;10X325G -PIECES;10;3.250;1;rempli par le script
+U73;10X350G -pieces;10;3.500;1;rempli par le script
+U02;10X400G;10;4.000;1;rempli par le script
+UB3;10X440G (4X110);10;4.400;1;rempli par le script
+U16;10X450G -sac;10;4.500;1;rempli par le script
+UE8;10X460GRS;10;4.600;1;rempli par le script
+US3;10x480G;10;4.800;1;rempli par le script
+US6;10x500G -bqt;10;5.000;1;rempli par le script
+U00;10X500G -SAC;10;5.000;1;rempli par le script
+UA6;10X540G (6X90);10;5.400;1;rempli par le script
+U83;10X600G -bte;10;6.000;1;rempli par le script
+U08;10X600G -sac;10;6.000;1;rempli par le script
+UT0;10X650GRS;10;6.500;1;rempli par le script
+U65;10X750G -bte;10;7.500;1;rempli par le script
+U04;10X800G -BTE;10;8.000;1;rempli par le script
+UB5;10X880G SAC;10;8.800;1;rempli par le script
+U05;10X900G -bte;10;9.000;1;rempli par le script
+U07;10X900G -sac;10;9.000;1;rempli par le script
+V36;11 KG VRAC;;11.000;1;rempli par le script
+UE2;11 X 800GRS BTE;11;8.800;1;rempli par le script
+V29;11KG  VRAC;;11.000;1;rempli par le script
+P12;12 PCS X350G;12;4.200;1;rempli par le script
+UV6;12 X 160GRS - 1.92 KG;12;1.920;1;rempli par le script
+UV5;12 X 330 GRS (3.96KG);12;3.960;1;rempli par le script
+UD7;12 X 700G;12;8.400;1;rempli par le script
+V37;12.71 KG (28LBS);;12.710;1;rempli par le script
+V30;12.720KG IWP;;12.720;1;rempli par le script
+S86;120 x 100 G;120;12.000;1;rempli par le script
+V06;12KG  VRAC;;12.000;1;rempli par le script
+U5L;12X200G - 2.40KG;12;2.400;1;rempli par le script
+U5K;12X240G - 2.88KG;12;2.880;1;rempli par le script
+UF9;12X250GRS - 3KG;12;3.000;1;rempli par le script
+U5G;12X250GRS  -   3KG;12;3.000;1;rempli par le script
+UA4;12X260G;12;3.120;1;rempli par le script
+UB0;12X300G;12;3.600;1;rempli par le script
+UV7;12X300GRS -3.6 KG;12;3.600;1;rempli par le script
+U25;12X400G -;12;4.800;1;rempli par le script
+U76;12X400G -bte;12;4.800;1;rempli par le script
+U52;12X400G -sac;12;4.800;1;rempli par le script
+U5D;12X430GRS;12;5.160;1;rempli par le script
+U20;12X450G -sac;12;5.400;1;rempli par le script
+U19;12X470G -sac;12;5.640;1;rempli par le script
+U53;12X500G -bte;12;6.000;1;rempli par le script
+U93;12X500G -sac;12;6.000;1;rempli par le script
+B83;12X600 G BTE;12;7.200;1;rempli par le script
+U99;12X600G -sac;12;7.200;1;rempli par le script
+UC3;12x680G;12;8.160;1;rempli par le script
+UC4;12x750G;12;9.000;1;rempli par le script
+U24;12X750G -;12;9.000;1;rempli par le script
+U21;12X800G -bte;12;9.600;1;rempli par le script
+U27;12X800G -sac;12;9.600;1;rempli par le script
+U22;12X850G -sac;12;10.200;1;rempli par le script
+U64;12X900G -bloc;12;10.800;1;rempli par le script
+U23;12X900G -bte;12;10.800;1;rempli par le script
+U18;12X900G -sac;12;10.800;1;rempli par le script
+U26;12X950G -bte;12;11.400;1;rempli par le script
+U28;12X970G -sac;12;11.640;1;rempli par le script
+PL9;13.27 KG PLAQUE;;13.270;1;rempli par le script
+V07;13.62KG VRAC;;13.620;1;rempli par le script
+V42;13KG VRAC;;13.000;1;rempli par le script
+UC8;13X800G - SAC;13;10.400;1;rempli par le script
+P14;14 PCS X300G;14;4.200;1;rempli par le script
+V27;14.5KG VRAC;;14.500;1;rempli par le script
+B14;14.87KG  BLOC;;14.870;1;rempli par le script
+V08;14KG  VRAC;;14.000;1;rempli par le script
+T15;14X2 KG (28KG);14;28.000;1;rempli par le script
+U87;14X500G -sac;14;7.000;1;rempli par le script
+U041;14X600G - BTE;14;8.400;1;rempli par le script
+U30;14X650G -sac;14;9.100;1;rempli par le script
+US1;14X800 G  SAC;14;11.200;1;rempli par le script
+U88;14X900G -sac;14;12.600;1;rempli par le script
+UV2;15 X 500 G;15;7.500;1;rempli par le script
+S93;15 X 700 G;15;10.500;1;rempli par le script
+V09;15KG  VRAC;;15.000;1;rempli par le script
+S75;15X400G (6KG);15;6.000;1;rempli par le script
+UC1;15X400G SAC;15;6.000;1;rempli par le script
+UF7;15X400GRS;15;6.000;1;rempli par le script
+UD4;15x480 G;15;7.200;1;rempli par le script
+US2;15X500G- SAC;15;7.500;1;rempli par le script
+UF5;15X500GRS;15;7.500;1;rempli par le script
+UF3;15X550GRS;15;8.250;1;rempli par le script
+UT3;15X600 G SAC;15;9.000;1;rempli par le script
+UV4;15X700GRS;15;10.500;1;rempli par le script
+U31;15X800G -bte;15;12.000;1;rempli par le script
+U29;15X800G -sac;15;12.000;1;rempli par le script
+U32;15X900G -bte;15;13.500;1;rempli par le script
+V28;16.4KG VRAC;;16.400;1;rempli par le script
+V10;16KG  VRAC;;16.000;1;rempli par le script
+UF8;16X240GRS;16;3.840;1;rempli par le script
+U78;16X250G -sac;16;4.000;1;rempli par le script
+UV0;16X280GRS;16;4.480;1;rempli par le script
+UT1;16X300GRS;16;4.800;1;rempli par le script
+U14;16X400G -sac;16;6.400;1;rempli par le script
+UO4;16x500G-plateau;16;8.000;1;rempli par le script
+U33;16X500G -sac;16;8.000;1;rempli par le script
+UB9;16X530G;16;8.480;1;rempli par le script
+U75;16x900G -sac;16;14.400;1;rempli par le script
+V11;17KG  VRAC;;17.000;1;rempli par le script
+T99;18.144 KG (4X4.536);;18.144;1;rempli par le script
+B53;18.5KG B;;18.500;1;rempli par le script
+V12;18KG  VRAC;;18.000;1;rempli par le script
+U5C;18X400G - sac;18;7.200;1;rempli par le script
+UP2;18X560GRS -;18;10.080;1;rempli par le script
+UP3;18X600GRS;18;10.800;1;rempli par le script
+V13;19KG  VRAC;;19.000;1;rempli par le script
+Q83;1X8.5KG;1;8.500;1;rempli par le script
+I02;2 KG;;2.000;1;rempli par le script
+UE7;20 X 220GRS;20;4.400;1;rempli par le script
+UF0;20 x 375 g sac;20;7.500;1;rempli par le script
+V14;20KG  VRAC;;20.000;1;rempli par le script
+UO3;20x160G-plateau;20;3.200;1;rempli par le script
+U96;20X185G -bqte;20;3.700;1;rempli par le script
+UU6;20X195GRS - 3.90KG;20;3.900;1;rempli par le script
+UO8;20X200G;20;4.000;1;rempli par le script
+UE9;20X206 GRS;20;4.120;1;rempli par le script
+UO1;20x210G-plateau;20;4.200;1;rempli par le script
+UU0;20X230GRS;20;4.600;1;rempli par le script
+UO7;20X240G;20;4.800;1;rempli par le script
+US7;20X240G -sac;20;4.800;1;rempli par le script
+U44;20X250G -sac;20;5.000;1;rempli par le script
+U66;20X255G -sac;20;5.100;1;rempli par le script
+UD5;20x256G -bqte;20;5.120;1;rempli par le script
+UT4;20X260GRS;20;5.200;1;rempli par le script
+UF2;20X280 GRS  5.6KG;20;5.600;1;rempli par le script
+UT5;20X280GRS - 5.6KG;20;5.600;1;rempli par le script
+UD6;20x300 G bqt SV;20;6.000;1;rempli par le script
+U341;20X300G -BTE;20;6.000;1;rempli par le script
+US0;20X300G SAC;20;6.000;1;rempli par le script
+UO2;20x300G(2x150G-SV);20;6.000;1;rempli par le script
+U5B;20X340G   SAC;20;6.800;1;rempli par le script
+UO6;20X350G;20;7.000;1;rempli par le script
+U5A;20X360 GRS;20;7.200;1;rempli par le script
+U69;20X380G -bloc;20;7.600;1;rempli par le script
+UU3;20X390GRS;20;7.800;1;rempli par le script
+U5E;20X390GRS;20;7.800;1;rempli par le script
+U43;20X400G -bloc;20;8.000;1;rempli par le script
+U34;20X400G -bte;20;8.000;1;rempli par le script
+U57;20X400G -sac;20;8.000;1;rempli par le script
+UU2;20X420GRS;20;8.400;1;rempli par le script
+UP0;20X425GRS 8.5KG;20;8.500;1;rempli par le script
+UP1;20X440GRS -;20;8.800;1;rempli par le script
+U46;20X450G -sac;20;9.000;1;rempli par le script
+UB8;20X480G;20;9.600;1;rempli par le script
+U68;20X500G  10KG;20;10.000;1;rempli par le script
+UA1;20X530G;20;10.600;1;rempli par le script
+U89;20x600G;20;12.000;1;rempli par le script
+US4;20X700G - SAC;20;14.000;1;rempli par le script
+U45;20X800G -sac;20;16.000;1;rempli par le script
+UA8;20X900G;20;18.000;1;rempli par le script
+V15;21KG  VRAC;;21.000;1;rempli par le script
+V32;22.70KG VRAC(50LBS);;22.700;1;rempli par le script
+TO1;227KG ENV. 1 TOTE;;227.000;1;rempli par le script
+V16;22KG  VRAC;;22.000;1;rempli par le script
+U63;22X250G -sac;22;5.500;1;rempli par le script
+V17;23KG  VRAC;;23.000;1;rempli par le script
+V18;24KG  VRAC;;24.000;1;rempli par le script
+UO5;24X145G;24;3.480;1;rempli par le script
+U59;24X250G -sac;24;6.000;1;rempli par le script
+U62;24X300G;24;7.200;1;rempli par le script
+U82;24X400G -bte;24;9.600;1;rempli par le script
+U42;24X400G -sac;24;9.600;1;rempli par le script
+U39;24X450G -sac;24;10.800;1;rempli par le script
+U40;24X500G -sac;24;12.000;1;rempli par le script
+UE5;25 X 320 GRS;25;8.000;1;rempli par le script
+UE6;25 X 430 GRS;25;10.750;1;rempli par le script
+V19;25KG  VRAC;;25.000;1;rempli par le script
+UE4;25x 300 GMS;25;7.500;1;rempli par le script
+U98;25X240G -sac;25;6.000;1;rempli par le script
+U37;25X350G -bloc;25;8.750;1;rempli par le script
+U56;25X360G -bloc;25;9.000;1;rempli par le script
+U38;25X380G -bloc;25;9.500;1;rempli par le script
+U41;25X400G;25;10.000;1;rempli par le script
+U36;25X400G -sac;25;10.000;1;rempli par le script
+V26;26KG  VRAC;;26.000;1;rempli par le script
+V20;27KG  VRAC;;27.000;1;rempli par le script
+V21;27KG  VRAC;;27.000;1;rempli par le script
+V22;28KG  VRAC;;28.000;1;rempli par le script
+U5F;28X300G - SAC;28;8.400;1;rempli par le script
+V23;29KG  VRAC;;29.000;1;rempli par le script
+V01;3 KG  VRAC;;3.000;1;rempli par le script
+I03;3 KG ITLVD;;3.000;1;rempli par le script
+UV3;30 X 375 G;30;11.250;1;rempli par le script
+V24;30KG  VRAC;;30.000;1;rempli par le script
+UE0;30X220GRS;30;6.600;1;rempli par le script
+UG0;30X240GRS;30;7.200;1;rempli par le script
+BQ25;30X250 G;30;7.500;1;rempli par le script
+UU5;30X250GRS;30;7.500;1;rempli par le script
+UU1;30X280 G;30;8.400;1;rempli par le script
+UC5;30X300G;30;9.000;1;rempli par le script
+UE1;30X300GRS;30;9.000;1;rempli par le script
+U5I;30X340GRS;30;10.200;1;rempli par le script
+U55;30X380G -bloc;30;11.400;1;rempli par le script
+U47;30X400G -sac;30;12.000;1;rempli par le script
+UT9;32X280GRS - 8.96;32;8.960;1;rempli par le script
+UD9;32x300G - SAC;32;9.600;1;rempli par le script
+UC9;33X300G - SAC;33;9.900;1;rempli par le script
+U5H;35X250GRS;35;8.750;1;rempli par le script
+UC7;35X300G - SAC;35;10.500;1;rempli par le script
+UA0;36X200G (36X50X4);36;7.200;1;rempli par le script
+U67;36X380G -bloc;36;13.680;1;rempli par le script
+U35;36X500G -sac;36;18.000;1;rempli par le script
+V41;4 KG VRAC;;4.000;1;rempli par le script
+V44;4.5 KG VRAC;;4.500;1;rempli par le script
+S04;4.5KG (15X300G);;4.500;1;rempli par le script
+V54;4.9 KG;;4.900;1;rempli par le script
+V45;40 KG ENVIRON;;40.000;1;rempli par le script
+UV1;40 X 240 G;40;9.600;1;rempli par le script
+U17;40X180G -sac;40;7.200;1;rempli par le script
+U48;40X200G -;40;8.000;1;rempli par le script
+U54;40X250G -sac;40;10.000;1;rempli par le script
+U61;40X300G -sac;40;12.000;1;rempli par le script
+U51;40X400G -sac;40;16.000;1;rempli par le script
+V33;45.40KG VRAC(100LBS);;45.400;1;rempli par le script
+TO2;450KG ENV P/1TOTE;;450.000;1;rempli par le script
+P06;48 X 210 GRS;48;10.080;1;rempli par le script
+U5J;48X210GRS;48;10.080;1;rempli par le script
+U49;48X250G -sac;48;12.000;1;rempli par le script
+UD3;4X100 G;4;0.400;1;rempli par le script
+UB1;4x125G;4;0.500;1;rempli par le script
+UC6;4X800G - SAC;4;3.200;1;rempli par le script
+V02;5 KG  VRAC;;5.000;1;rempli par le script
+U58;5 X 700 GRS;5;3.500;1;rempli par le script
+V46;5.5 KG vrac;;5.500;1;rempli par le script
+U50;50X200G;50;10.000;1;rempli par le script
+V34;5KG VRAC(5BANDES);;5.000;1;rempli par le script
+U86;5X100G -plateau;5;0.500;1;rempli par le script
+UD2;5X700 G SAC;5;3.500;1;rempli par le script
+UF6;5X750GRS - SAC;5;3.750;1;rempli par le script
+U11;5X800G -sac;5;4.000;1;rempli par le script
+UD8;5x850G -SAC;5;4.250;1;rempli par le script
+U84;5x900G -sac;5;4.500;1;rempli par le script
+UB7;5X900G SAC;5;4.500;1;rempli par le script
+V00;6 KG  VRAC;;6.000;1;rempli par le script
+I06;6 KG ITLVD;;6.000;1;rempli par le script
+I09;6.5KG ITLVD;;6.500;1;rempli par le script
+S69;6KG (2X3);;6.000;1;rempli par le script
+UT6;6X340GRS - 2.04KG;6;2.040;1;rempli par le script
+U77;6X500G 3KG BQ;6;3.000;1;rempli par le script
+UF1;6X700GRS;6;4.200;1;rempli par le script
+UT8;6X700GRS - 4.2;6;4.200;1;rempli par le script
+UD1;6X750G -;6;4.500;1;rempli par le script
+U15;6X750G -bte;6;4.500;1;rempli par le script
+U10;6X800G -bte;6;4.800;1;rempli par le script
+U12;6X800G -sac;6;4.800;1;rempli par le script
+U13;6X900G;6;5.400;1;rempli par le script
+V03;7 KG  VRAC;;7.000;1;rempli par le script
+I07;7 KG ITLVD;;7.000;1;rempli par le script
+UE3;7 X 800GRS;7;5.600;1;rempli par le script
+V40;7.2KG VRAC;;7.200;1;rempli par le script
+V51;7.3 KG VRAC;;7.300;1;rempli par le script
+PL7;7.5KG PLAQUE;;7.500;1;rempli par le script
+V25;7.5KG VRAC;;7.500;1;rempli par le script
+UA7;7X660G;7;4.620;1;rempli par le script
+US5;7X700G SAC;7;4.900;1;rempli par le script
+US9;7X800 GRS;7;5.600;1;rempli par le script
+UU4;7X900GRS;7;6.300;1;rempli par le script
+PL8;8 KG  PLAQUE;;8.000;1;rempli par le script
+V04;8 KG  VRAC;;8.000;1;rempli par le script
+I08;8 KG ITLVD;;8.000;1;rempli par le script
+U81;8X100G -sac;8;0.800;1;rempli par le script
+UA2;8X145G;8;1.160;1;rempli par le script
+UA3;8X216G;8;1.728;1;rempli par le script
+UA5;8X258G;8;2.064;1;rempli par le script
+UB2;8X300G;8;2.400;1;rempli par le script
+UT7;8X500G - BQT;8;4.000;1;rempli par le script
+UB4;8X550G (5X110);8;4.400;1;rempli par le script
+UC0;8X600G;8;4.800;1;rempli par le script
+S6S;8x600G sac;8;4.800;1;rempli par le script
+UC2;8X700G SAC;8;5.600;1;rempli par le script
+U95;8X800G -bte;8;6.400;1;rempli par le script
+U09;8X800G -sac;8;6.400;1;rempli par le script
+U80;8X900G -;8;7.200;1;rempli par le script
+V39;9 KG VRAC;;9.000;1;rempli par le script
+US8;9 x 500 g;9;4.500;1;rempli par le script
+B58;9.6KG B;;9.600;1;rempli par le script
+V43;9.6KG VRAC;;9.600;1;rempli par le script
+B57;9.8KG B;;9.800;1;rempli par le script
+UF4;9X350GRS;9;3.150;1;rempli par le script
+UD0;9X800GRS -SAC;9;7.200;1;rempli par le script
+U91;9X900 GRS;9;8.100;1;rempli par le script
+PP2;ENVIRON 2.5KG;;2.500;1;rempli par le script
+PP6;ENVIRON 6 KG;;6.000;1;rempli par le script
+V35;VRAC 18.144 KG;;18.144;1;rempli par le script
+V50;VRAC 3.75KG IQF;;3.750;1;rempli par le script
+V48;VRAC 4 KG;;4.000;1;rempli par le script
+V49;VRAC 4.4 KG;;4.400;1;rempli par le script
+V47;VRAC 4.54KG;;4.540;1;rempli par le script
+V55;VRAC 6.4KG;;6.400;1;rempli par le script
+SA2;(10 x 30 pieces) sac;10;;1;poids non lisible
+SA5;(10 x 50 pieces) sac;10;;1;poids non lisible
+SA9;(10x20 pieces);10;;1;poids non lisible
+SA3;(12 x 50 pieces) sac;12;;1;poids non lisible
+B34;(12X900) BLOC;12;;1;poids non lisible
+SA4;(14 x 50 pieces) sac;14;;1;poids non lisible
+SB1;(14x20 pieces);14;;1;poids non lisible
+SA1;(30 x 10 pieces) sac;30;;1;poids non lisible
+SB2;(40x10 pieces);40;;1;poids non lisible
+SA6;(6 x 40 pieces) sac;6;;1;poids non lisible
+SB3;(6x50 pieces);6;;1;poids non lisible
+SB4;(8 x 48 pieces);8;;1;poids non lisible
+SA8;(8x50 pieces);8;;1;poids non lisible
+SA7;(9 x 20 pieces) sac;9;;1;poids non lisible
+U94;10 BLOCS;;;1;poids non lisible
+U92;10 SACS;;;1;poids non lisible
+F04;100G;;;1;poids non lisible
+F05;100G;;;1;poids non lisible
+P04;10X ENVIRON 650GRS POIDS VARIABLE;10;;1;poids non lisible
+P11;11 PCS - 400-450G;;;1;poids non lisible
+BL0;12 BLOCS;;;1;poids non lisible
+T170;12*170G;;;1;poids non lisible
+TIR70;12*70G;;;1;poids non lisible
+SP1;12x450 SKIN PACK;12;;1;poids non lisible
+V3S;1300 pc/cts vrac;;;1;poids non lisible
+U71;144 PCES 6X24P.;;;1;poids non lisible
+U97;15,5X800G -sac;;;1;poids non lisible
+U70;150 PCES 5X30P.;;;1;poids non lisible
+F01;160G;;;1;poids non lisible
+F02;170G;;;1;poids non lisible
+U90;2 PCES/SAC;;;1;poids non lisible
+SP0;20X500 SKIN PACK;20;;1;poids non lisible
+B80;2X(5X380) 10 BLOCS;2;;1;poids non lisible
+P03;3 PIECES;;;1;poids non lisible
+U72;360 PCES 6X60P.;;;1;poids non lisible
+P30;360 PCS 6X60P;;;1;poids non lisible
+V31;5LBS  VRAC;;;1;poids non lisible
+U60;60 PCES 1X60P.;;;1;poids non lisible
+V1S;700 pc/cts vrac;;;1;poids non lisible
+T500;8*500G;;;1;poids non lisible
+V2S;930 pc/cts vrac;;;1;poids non lisible
+F03;940G;;;1;poids non lisible
+B;B;;;1;poids non lisible
+Q84;barquette 20 x 300;;;1;poids non lisible
+F10;FARDEAUX 2X5;;;1;poids non lisible
+F12;FARDEAUX 2X6;;;1;poids non lisible
+F11;FARDEAUX 5X2;;;1;poids non lisible
+KG;KILO;;;1;poids non lisible
+KGB;KILO BLOC;;;1;poids non lisible
+LBS;LIVRE;;;1;poids non lisible
+PP0;POIDS PESE;;;1;poids non lisible
+TOT;TOTE;;;1;poids non lisible
+V52;vrac 10 LBS;;;1;poids non lisible
+V53;VRAC 20 LBS;;;1;poids non lisible
+U06;10X700G;10.000;7.000;0.7000;déjà rempli
+U03;10X800G -sac;10.000;8.000;0.8000;déjà rempli
+U01;20X400G -sac;20.000;8.000;0.4000;déjà rempli

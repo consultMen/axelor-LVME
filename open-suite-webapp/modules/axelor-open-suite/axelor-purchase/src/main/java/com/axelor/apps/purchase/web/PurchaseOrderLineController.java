@@ -318,6 +318,12 @@ public class PurchaseOrderLineController {
     }
     BigDecimal poidsParColis =
         c.getPoidsParColis() == null ? BigDecimal.ZERO : c.getPoidsParColis();
+    // LVME (recette, remarque 20) : comme GESCOM, le poids du colis vient d'abord du catalogue du
+    // fournisseur (même article, même conditionnement) ; à défaut, du conditionnement. Formules inchangées.
+    BigDecimal poidsCatalogue = lvmePoidsColisCatalogue(request, line, c);
+    if (poidsCatalogue != null) {
+      poidsParColis = poidsCatalogue;
+    }
     BigDecimal nbUnitesParColis =
         c.getUnitesParColis() == null ? BigDecimal.ZERO : c.getUnitesParColis();
     BigDecimal coefPoidsNet = c.getCoefPoidsNet() == null ? BigDecimal.ONE : c.getCoefPoidsNet();
@@ -360,6 +366,41 @@ public class PurchaseOrderLineController {
     } catch (Exception e) {
       TraceBackService.trace(response, e);
     }
+  }
+
+  /**
+   * LVME : poids du colis du catalogue fournisseur pour le fournisseur de la commande, l'article et le
+   * conditionnement de la ligne (null si absent ou à 0).
+   */
+  protected BigDecimal lvmePoidsColisCatalogue(
+      ActionRequest request, PurchaseOrderLine line, Conditionnement c) {
+    if (line.getProduct() == null || c == null) {
+      return null;
+    }
+    Partner fournisseur = null;
+    Context parent = request.getContext().getParent();
+    if (parent != null && parent.getContextClass() == PurchaseOrder.class) {
+      fournisseur = parent.asType(PurchaseOrder.class).getSupplierPartner();
+    }
+    if (fournisseur == null && line.getPurchaseOrder() != null) {
+      fournisseur = line.getPurchaseOrder().getSupplierPartner();
+    }
+    if (fournisseur == null || fournisseur.getId() == null) {
+      return null;
+    }
+    List<BigDecimal> poids =
+        com.axelor.db.JPA.em()
+            .createQuery(
+                "SELECT sc.poidsColis FROM SupplierCatalog sc WHERE sc.product.id = :p"
+                    + " AND sc.supplierPartner.id = :f AND sc.conditionnement.id = :c"
+                    + " AND sc.poidsColis > 0 ORDER BY sc.id DESC",
+                BigDecimal.class)
+            .setParameter("p", line.getProduct().getId())
+            .setParameter("f", fournisseur.getId())
+            .setParameter("c", c.getId())
+            .setMaxResults(1)
+            .getResultList();
+    return poids.isEmpty() ? null : poids.get(0);
   }
 
   public PurchaseOrder getPurchaseOrder(Context context) {

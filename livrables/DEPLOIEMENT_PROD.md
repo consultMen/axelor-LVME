@@ -5,6 +5,11 @@ Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
   (remarque 18, SaleOrderController).
 - `livrables/PROD_133_filtre_conditionnements_achat.sql` : ligne d'achat, conditionnements de l'article
   + case « Tous » (remarque 20). Relançable ; contrôle : `lvme-commande-achat-line-form | t | t`.
+- Code (même war) : ligne d'achat, le poids du colis vient d'abord du catalogue du fournisseur
+  (article + conditionnement), comme GESCOM (remarque 20, PurchaseOrderLineController).
+- `livrables/PROD_134_conditionnements_depuis_libelle.sql` : unités/colis, poids/colis et coef. net des
+  conditionnements lus dans leur libellé (ne remplit que les cases vides). Contrôle attendu :
+  `626 | 510 | 572 | 626` (aperçu : `PROD_134_apercu_conditionnements.csv`).
 
 ---
 
