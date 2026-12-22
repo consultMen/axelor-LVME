@@ -38,9 +38,11 @@ import com.axelor.apps.sale.db.repo.SaleOrderRepository;
 import com.axelor.apps.sale.service.saleorder.SaleOrderDeliveryAddressService;
 import com.axelor.apps.stock.db.PartnerStockSettings;
 import com.axelor.apps.stock.db.StockLocation;
+import com.axelor.apps.stock.db.StockLocationLine;
 import com.axelor.apps.stock.db.StockMove;
 import com.axelor.apps.stock.db.StockMoveLine;
 import com.axelor.apps.stock.db.TrackingNumber;
+import com.axelor.apps.stock.db.repo.StockLocationRepository;
 import com.axelor.apps.stock.db.repo.StockMoveLineRepository;
 import com.axelor.apps.stock.db.repo.StockMoveRepository;
 import com.axelor.apps.stock.service.PartnerStockSettingsService;
@@ -635,6 +637,20 @@ public class SaleOrderStockServiceImpl implements SaleOrderStockService {
 
     TrackingNumber trackingNumber = solLot.getTrackingNumber();
     sml.setTrackingNumber(trackingNumber);
+    // LVME : le BL sort le lot de son frigo (comme GESCOM, frigo par ligne), et non du frigo par
+    // défaut de la commande. Sinon les colis ne sont pas réservés sur le lot (Colis Rsv / Dispo).
+    StockLocationLine frigoLine =
+        JPA.all(StockLocationLine.class)
+            .filter(
+                "self.trackingNumber.id = :tnId AND self.detailsStockLocation.typeSelect = :internal"
+                    + " AND self.currentQty > 0")
+            .bind("tnId", trackingNumber.getId())
+            .bind("internal", StockLocationRepository.TYPE_INTERNAL)
+            .order("-currentQty")
+            .fetchOne();
+    if (frigoLine != null) {
+      sml.setFromStockLocation(frigoLine.getDetailsStockLocation());
+    }
     sml.setLotFournisseur(
         solLot.getLotFournisseur() != null
             ? solLot.getLotFournisseur()
@@ -657,6 +673,12 @@ public class SaleOrderStockServiceImpl implements SaleOrderStockService {
     }
     if (sml.getLotFournisseur() == null) {
       sml.setLotFournisseur(receptionLine.getLotFournisseur());
+    }
+    if (frigoLine == null
+        && receptionLine.getToStockLocation() != null
+        && receptionLine.getToStockLocation().getTypeSelect()
+            == StockLocationRepository.TYPE_INTERNAL) {
+      sml.setFromStockLocation(receptionLine.getToStockLocation());
     }
     sml.setModePeche(receptionLine.getModePeche());
     sml.setOrigine(receptionLine.getOrigine());

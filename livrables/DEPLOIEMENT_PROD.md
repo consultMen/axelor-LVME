@@ -1,3 +1,28 @@
+# Déploiement prod LVME — recette du 22/12/2026 (PROD_123 à PROD_131, sauf PROD_127)
+
+Déjà en prod : jusqu'à PROD_122 et MIG_16. Code à déployer (recompiler) :
+- TVA des lignes négatives (OrderLineTaxServiceImpl) ;
+- incoterm jamais obligatoire sur une commande client (SaleOrderServiceSupplychainImpl) ;
+- BL sorti du frigo du lot (SaleOrderStockServiceImpl) ;
+- annulation / remplacement par équivalent (LvmeAnnulationCommande*, champ SaleOrderLine.lvmeRemplacement).
+  Les boutons correspondants (PROD_127) ne sont PAS livrés cette fois : remarque 4 pas encore recettée.
+
+1. **PC** : `git push origin main`.
+2. **Serveur** : `pg_dump -U axelor -Fc axelor > ~/sauvegarde_avant_recette_2212_$(date +%F_%H%M).dump` ; re-clone et
+   build comme d'habitude (avant d'arrêter Tomcat) ; `sudo systemctl stop axelor-tomcat`
+3. `cd ~/src/axelor-LVME && for f in livrables/PROD_123_recette_ergonomie.sql livrables/PROD_124_incoterms_article_port.sql livrables/PROD_125_tva_facturation.sql livrables/PROD_126_lignes_facturables.sql livrables/PROD_128_incoterm_achats_seulement.sql livrables/PROD_129_actions_reservation.sql livrables/PROD_130_affichage_2_decimales.sql livrables/PROD_131_historique_reservations.sql; do psql -U axelor -d axelor -v ON_ERROR_STOP=1 -f $f || break; done`
+   Tous relançables. Contrôles en fin de script :
+   PROD_123 : 0 menu resté en anglais ; PROD_124 : 11 incoterms + article PORT ; PROD_125 : régimes de TVA et
+   positions fiscales ; PROD_126 : lignes en mode de facturation Standard ; PROD_128 : `sale-order-form | t` ;
+   PROD_129 : 6 actions ; PROD_130 : nombre de vues à 2 décimales (64 en recette) ;
+   PROD_131 : `Historique des réservations | 1 | t | <lignes en cours> | 0`.
+4. Bascule du war (avec `~/axelor-config.prod.properties`), `sudo systemctl start axelor-tomcat && sudo systemctl restart nginx`.
+5. Vérifier : une commande client se confirme sans fenêtre « Incoterm » ; sur une nouvelle commande confirmée,
+   Sélect Arrivage d'un autre devis montre les colis réservés sur le lot ; Ventes > Historique des réservations
+   s'ouvre, une ligne « Réservé » s'ouvre et se ferme sans blocage ; colis / PR affichés avec 2 décimales.
+
+---
+
 # Déploiement prod LVME — gamme client (MIG_14, PROD_121), Commandes Clients rapide (PROD_122), archive GESCOM facturation / comptabilité (MIG_00), factures (MIG_15) et commandes en cours (MIG_16) du 14/11/2026
 
 Déjà en prod : jusqu'à PROD_120 et MIG_13. Code à déployer (recompiler) : modèles GammeClient et CommandeClientLigne.

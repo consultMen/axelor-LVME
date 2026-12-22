@@ -116,11 +116,15 @@
   // la ligne choisie dans la liste est ajoutée aux lots sélectionnés de la ligne de commande.
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('button') : null;
-    if (!b || (b.textContent || '').indexOf('Sélect Arrivage') < 0) {
+    var texte = b ? (b.textContent || '') : '';
+    // « Remplacer par équivalent » (remarque 4 / REC-038) : même principe, champ caché lvme-sel-equivalent-cache
+    var cible = texte.indexOf('Sélect Arrivage') >= 0 ? '.lvme-sel-arrivage-cache'
+      : (texte.indexOf('Remplacer par équivalent') >= 0 ? '.lvme-sel-equivalent-cache' : null);
+    if (!cible) {
       return;
     }
     var fenetre = b.closest('[class*="_modal-content"]') || document;
-    var champ = fenetre.querySelector('.lvme-sel-arrivage-cache');
+    var champ = fenetre.querySelector(cible);
     if (!champ) {
       return;
     }
@@ -140,7 +144,7 @@
 
   // fenêtres GESCOM (ligne de commande client, ligne d'arrivage, ligne de commande d'achat) : Axelor ne reprend pas le css d'une liste ouverte en
   // recherche, la fenêtre est donc marquée par son titre (classe lvme-fenetre-gescom, couleurs dans lvme.css)
-  var TITRES_GESCOM = ['Sélection Arrivage', 'Liste des Mouvements de Stock', 'Commandes Clients', 'Historique Prix',
+  var TITRES_GESCOM = ['Sélection Arrivage', 'Équivalents disponibles', 'Liste des Mouvements de Stock', 'Commandes Clients', 'Historique Prix',
     "Ligne d'arrivage", "Ligne de commande d'achat"];
   function marquerFenetres() {
     var fenetres = document.querySelectorAll('[class*="_modal-content"]:not(.lvme-fenetre-gescom)');

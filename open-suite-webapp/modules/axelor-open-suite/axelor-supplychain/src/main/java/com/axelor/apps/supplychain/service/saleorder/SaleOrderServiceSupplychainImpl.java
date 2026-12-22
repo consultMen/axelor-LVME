@@ -397,17 +397,9 @@ public class SaleOrderServiceSupplychainImpl extends SaleOrderServiceImpl
 
   @Override
   public boolean isIncotermRequired(SaleOrder saleOrder) {
-    return saleOrder.getSaleOrderLineList() != null
-        && saleOrder.getSaleOrderLineList().stream()
-            .anyMatch(
-                saleOrderLine ->
-                    saleOrderLine.getProduct() != null
-                        && saleOrderLine
-                            .getProduct()
-                            .getProductTypeSelect()
-                            .equals(ProductRepository.PRODUCT_TYPE_STORABLE))
-        && isSameAlpha2Code(saleOrder)
-        && saleOrder.getStatusSelect() == SaleOrderRepository.STATUS_FINALIZED_QUOTATION;
+    // LVME (réunion du 22/12/2026) : l'incoterm ne sert qu'aux achats. Il n'est jamais obligatoire
+    // sur une commande client (plus de fenêtre « Incoterm requis » à la confirmation).
+    return false;
   }
 
   protected boolean isSameAlpha2Code(SaleOrder saleOrder) {

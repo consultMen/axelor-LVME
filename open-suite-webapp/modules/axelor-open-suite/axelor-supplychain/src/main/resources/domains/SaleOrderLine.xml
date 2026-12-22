@@ -76,6 +76,9 @@
     <one-to-many name="saleOrderLineLotList"
       ref="com.axelor.apps.supplychain.db.SaleOrderLineLot" mappedBy="saleOrderLine"
       title="Lots sélectionnés"/>
+    <!-- LVME (recette, remarque 4 / REC-038) : trace des remplacements par un équivalent
+      (date, utilisateur, ancien article et lot, motif) -->
+    <string name="lvmeRemplacement" title="Remplacements" large="true"/>
     <!-- LVME : colonnes du tableau « Fiche Commande client » GESCOM, calculées depuis le lot pris sur
       la ligne (son arrivage d'origine) et depuis l'état des stocks par lots -->
     <string name="lvmeFournisseur" title="Fourn." formula="true">
