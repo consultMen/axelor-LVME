@@ -468,7 +468,67 @@ public class SaleOrderController {
       }
       domain += " AND " + saleOrder.getCompany().getId() + " in (SELECT id FROM self.companySet)";
     }
+    domain += lvmeFournisseursDuProduit(request, saleOrder);
     response.setAttr("supplierPartnerSelect", "domain", domain);
+  }
+
+  /**
+   * LVME (recette, remarque 18) : ne proposer que les fournisseurs des produits à commander (catalogue
+   * fournisseur ou commandes d'achat passées). Si aucun n'est connu, fournisseurs de marchandise (au
+   * moins un catalogue ou une commande d'achat) : jamais ADOBE, banques, etc.
+   */
+  @SuppressWarnings("unchecked")
+  protected String lvmeFournisseursDuProduit(ActionRequest request, SaleOrder saleOrder) {
+    List<Long> lineIds = new java.util.ArrayList<>();
+    Object sel = request.getContext().get("saleOrderLineIdSelected");
+    if (sel != null && !sel.toString().isBlank()) {
+      for (String s : sel.toString().split(",")) {
+        if (!s.isBlank()) lineIds.add(Long.valueOf(s.trim()));
+      }
+    }
+    List<Long> productIds;
+    if (!lineIds.isEmpty()) {
+      productIds =
+          JPA.em()
+              .createQuery(
+                  "SELECT DISTINCT l.product.id FROM SaleOrderLine l WHERE l.id IN :ids AND l.product IS NOT NULL")
+              .setParameter("ids", lineIds)
+              .getResultList();
+    } else if (saleOrder.getId() != null) {
+      productIds =
+          JPA.em()
+              .createQuery(
+                  "SELECT DISTINCT l.product.id FROM SaleOrderLine l WHERE l.saleOrder.id = :so AND l.product IS NOT NULL")
+              .setParameter("so", saleOrder.getId())
+              .getResultList();
+    } else {
+      productIds = new java.util.ArrayList<>();
+    }
+    if (!productIds.isEmpty()) {
+      List<Long> fournisseurs =
+          JPA.em()
+              .createQuery(
+                  "SELECT DISTINCT c.supplierPartner.id FROM SupplierCatalog c WHERE c.product.id IN :p"
+                      + " AND c.supplierPartner IS NOT NULL")
+              .setParameter("p", productIds)
+              .getResultList();
+      List<Long> achats =
+          JPA.em()
+              .createQuery(
+                  "SELECT DISTINCT l.purchaseOrder.supplierPartner.id FROM PurchaseOrderLine l"
+                      + " WHERE l.product.id IN :p AND l.purchaseOrder.supplierPartner IS NOT NULL")
+              .setParameter("p", productIds)
+              .getResultList();
+      java.util.Set<Long> ids = new java.util.LinkedHashSet<>(fournisseurs);
+      ids.addAll(achats);
+      if (!ids.isEmpty()) {
+        return " AND self.id IN ("
+            + ids.stream().map(String::valueOf).collect(Collectors.joining(","))
+            + ")";
+      }
+    }
+    return " AND (self.id IN (SELECT c.supplierPartner.id FROM SupplierCatalog c)"
+        + " OR self.id IN (SELECT po.supplierPartner.id FROM PurchaseOrder po))";
   }
 
   public void setNextInvoicingStartPeriodDate(ActionRequest request, ActionResponse response) {
