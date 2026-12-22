@@ -46,6 +46,49 @@ BEGIN
   SELECT id INTO fp_import FROM account_fiscal_position WHERE code = 'IMPORT';
   SELECT product_family INTO famille FROM account_account_management WHERE id = 36;
   SELECT id INTO art_port FROM base_product WHERE code = 'PORT';
+
+  -- Comptes de vente GESCOM et position fiscale Corse : créés à la main en recette (14/08/2026), absents en
+  -- prod -> créés ici s'ils manquent (copie du compte 708500 de la société, sans compte parent).
+  IF societe IS NOT NULL AND c708500 IS NOT NULL THEN
+    IF c7071 IS NULL THEN
+      c7071 := nextval('account_account_seq');
+      INSERT INTO account_account SELECT (jsonb_populate_record(NULL::account_account, to_jsonb(a) || jsonb_build_object(
+        'id', c7071, 'version', 0, 'created_on', now(), 'updated_on', NULL, 'created_by', NULL, 'updated_by', NULL,
+        'import_id', NULL, 'import_origin', NULL, 'parent_account', NULL, 'vat_system_select', 1,
+        'code', '7071000', 'name', 'Ventes marchandises 5,5%'))).* FROM account_account a WHERE a.id = c708500;
+      RAISE NOTICE 'Compte 7071000 créé';
+    END IF;
+    IF c7072 IS NULL THEN
+      c7072 := nextval('account_account_seq');
+      INSERT INTO account_account SELECT (jsonb_populate_record(NULL::account_account, to_jsonb(a) || jsonb_build_object(
+        'id', c7072, 'version', 0, 'created_on', now(), 'updated_on', NULL, 'created_by', NULL, 'updated_by', NULL,
+        'import_id', NULL, 'import_origin', NULL, 'parent_account', NULL, 'vat_system_select', 1,
+        'code', '7072000', 'name', 'Ventes marchandises Corse'))).* FROM account_account a WHERE a.id = c708500;
+      RAISE NOTICE 'Compte 7072000 créé';
+    END IF;
+    IF c7073 IS NULL THEN
+      c7073 := nextval('account_account_seq');
+      INSERT INTO account_account SELECT (jsonb_populate_record(NULL::account_account, to_jsonb(a) || jsonb_build_object(
+        'id', c7073, 'version', 0, 'created_on', now(), 'updated_on', NULL, 'created_by', NULL, 'updated_by', NULL,
+        'import_id', NULL, 'import_origin', NULL, 'parent_account', NULL, 'vat_system_select', 1,
+        'code', '7073000', 'name', 'Ventes marchandises Export'))).* FROM account_account a WHERE a.id = c708500;
+      RAISE NOTICE 'Compte 7073000 créé';
+    END IF;
+    IF c7075 IS NULL THEN
+      c7075 := nextval('account_account_seq');
+      INSERT INTO account_account SELECT (jsonb_populate_record(NULL::account_account, to_jsonb(a) || jsonb_build_object(
+        'id', c7075, 'version', 0, 'created_on', now(), 'updated_on', NULL, 'created_by', NULL, 'updated_by', NULL,
+        'import_id', NULL, 'import_origin', NULL, 'parent_account', NULL, 'vat_system_select', 1,
+        'code', '7075000', 'name', 'Ventes exonérées CEE'))).* FROM account_account a WHERE a.id = c708500;
+      RAISE NOTICE 'Compte 7075000 créé';
+    END IF;
+  END IF;
+  IF fp_corse IS NULL THEN
+    fp_corse := nextval('account_fiscal_position_seq');
+    INSERT INTO account_fiscal_position (id, version, created_on, code, name, customer_specific_note)
+    VALUES (fp_corse, 0, now(), 'CORSE', 'Corse', false);
+    RAISE NOTICE 'Position fiscale CORSE créée';
+  END IF;
   IF societe IS NULL OR part_societe IS NULL OR t_r2c IS NULL OR t_r2d IS NULL OR t_nc IS NULL OR t_nd IS NULL
      OR t_uc IS NULL OR c7071 IS NULL OR c7072 IS NULL OR c7073 IS NULL OR c7075 IS NULL OR c708500 IS NULL
      OR fp_corse IS NULL OR fp_cee IS NULL OR fp_ie IS NULL OR fp_import IS NULL OR famille IS NULL
