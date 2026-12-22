@@ -20,6 +20,8 @@ Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
 - `livrables/PROD_136_parametres_impression.sql` : paramètres d'impression de la société sur les commandes,
   achats, BL et factures qui n'en ont pas (sinon « Merci de remplir les paramètres d'impression »), et société
   active LVME pour les utilisateurs qui n'en ont pas. Contrôle attendu : `0 | 0 | 0 | 0 | 0`.
+- `livrables/PROD_137_texte_bas_facture_lvme.sql` : bas de facture « … d'avoir choisi LVME » au lieu
+  de « Axelor ». Contrôle attendu : texte finissant par `choisi LVME.` et `reste_axelor = 0`.
 - **Logo des factures** : vérifier d'abord le dossier des pièces jointes de la prod (voir la commande
   dans la conversation du 23/12) ; le logo de la société doit être un fichier présent dans ce dossier.
 
