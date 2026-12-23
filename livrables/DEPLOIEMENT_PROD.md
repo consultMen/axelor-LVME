@@ -1,5 +1,10 @@
 # Prochain déploiement prod LVME — corrections de recette (à compléter)
 
+**Après le déploiement du 23/12 (jusqu'à PROD_137) — à passer :**
+- `livrables/PROD_138_selection_arrivage_lots_vendables.sql` (remarque 22) : « Sélect Arrivage » avec une colonne
+  « Nature » (Réel / Flottant) et seulement les lots vendables (colis en stock, ou lot non réel). Écran seulement.
+  Contrôle attendu : `t | t`. Sans redémarrage (F5) ; si l'écran ne change pas, `sudo systemctl restart axelor-tomcat`.
+
 Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
 - Code (recompiler le war) : « Générer cmde fournisseur » ne propose que les fournisseurs des produits
   (remarque 18, SaleOrderController).
