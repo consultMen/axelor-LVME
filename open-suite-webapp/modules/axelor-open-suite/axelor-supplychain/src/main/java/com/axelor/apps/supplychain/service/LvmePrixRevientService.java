@@ -21,7 +21,8 @@ import java.math.RoundingMode;
  *       GESCOM) ; sans cours saisi, contre-valeur calculée par Axelor au taux officiel.
  *   <li>Le PR réel du lot à la réception est ce PR/kg : les frais de congélation ne s'appliquent
  *       qu'après 3 mois (ligne de vente, cession des frais de stockage).
- *   <li>Ne remplace jamais un PR déjà renseigné (saisi ou repris de GESCOM).
+ *   <li>Ne remplace jamais un PR réel déjà renseigné (repris de GESCOM ou corrigé) ; le « Prix de
+ *       revient U.V » saisi sur la commande d'achat est, lui, recalculé.
  * </ul>
  */
 public class LvmePrixRevientService {
@@ -40,7 +41,9 @@ public class LvmePrixRevientService {
     BigDecimal cours = arrivage.getLvmeCours();
 
     for (StockMoveLine ligne : arrivage.getStockMoveLineList()) {
-      if (positif(ligne.getPrKg()) || positif(ligne.getPrixRevientReel())) {
+      // PR réel déjà renseigné (repris de GESCOM ou corrigé à la main) : on n'y touche pas.
+      // Le « Prix de revient U.V » saisi sur la commande d'achat ne compte pas : il est recalculé.
+      if (positif(ligne.getPrixRevientReel())) {
         continue;
       }
       BigDecimal prixAchatEuro = prixAchatEuro(ligne, deviseSociete, cours);
@@ -68,7 +71,7 @@ public class LvmePrixRevientService {
         lot.setPrixRevientReel(prKg);
       }
 
-      if (achat != null && !positif(achat.getPrKg())) {
+      if (achat != null && !positif(achat.getPrixRevientReel())) {
         achat.setPrKg(prKg);
         achat.setPrixRevientReel(prKg);
         if (achat.getQty() != null) {
