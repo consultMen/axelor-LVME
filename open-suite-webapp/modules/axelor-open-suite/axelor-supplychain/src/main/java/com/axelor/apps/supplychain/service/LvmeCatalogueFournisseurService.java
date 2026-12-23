@@ -88,7 +88,8 @@ public class LvmeCatalogueFournisseurService {
         continue;
       }
       SupplierCatalog catalogue = ligneCatalogue(fournisseur, ligne.getProduct());
-      catalogue.setPrixRevient(ligne.getPrixRevientReel());
+      // le catalogue garde 4 décimales (le PR réel de l'arrivage en a 10)
+      catalogue.setPrixRevient(ligne.getPrixRevientReel().setScale(4, java.math.RoundingMode.HALF_UP));
       if (catalogue.getId() == null) {
         // arrivage sans commande d'achat : la ligne du catalogue reprend celle de l'arrivage
         PurchaseOrderLine achat = ligne.getPurchaseOrderLine();
