@@ -966,6 +966,17 @@ public class SaleOrderLineController {
         c.getUnitesParColis() == null ? BigDecimal.ZERO : c.getUnitesParColis();
     BigDecimal coefPoidsNet = c.getCoefPoidsNet() == null ? BigDecimal.ONE : c.getCoefPoidsNet();
 
+    // LVME : conditionnement sans poids par colis (ex. « POIDS PESE ») et article vendu au kg :
+    // le poids de la ligne est la quantité saisie en kg, qui n'est pas écrasée.
+    if (poidsParColis.signum() == 0 && estVenduAuKg(line)) {
+      response.setValue("poidsParColis", BigDecimal.ZERO);
+      response.setValue("nbUnitesParColis", nbUnitesParColis);
+      response.setValue("coefPoidsNet", coefPoidsNet);
+      response.setValue("poidsParColisNet", BigDecimal.ZERO);
+      response.setValue("poidsTotalNet", poidsSaisiKg(line));
+      return;
+    }
+
     BigDecimal poidsParColisNet =
         poidsParColis.multiply(coefPoidsNet).setScale(3, RoundingMode.HALF_UP);
     BigDecimal poidsTotalNet = nbColis.multiply(poidsParColisNet).setScale(3, RoundingMode.HALF_UP);
@@ -977,5 +988,28 @@ public class SaleOrderLineController {
     response.setValue("poidsParColisNet", poidsParColisNet);
     response.setValue("poidsTotalNet", poidsTotalNet);
     response.setValue("qty", qty);
+  }
+
+  /**
+   * LVME : quantité modifiée sur une ligne dont le conditionnement n'a pas de poids par colis (ex.
+   * « POIDS PESE ») et vendue au kg : le poids de la ligne suit la quantité. Sinon rien ne change.
+   */
+  public void poidsDepuisQuantite(ActionRequest request, ActionResponse response) {
+    SaleOrderLine line = request.getContext().asType(SaleOrderLine.class);
+    Conditionnement c = line.getConditionnement();
+    if (c == null
+        || (c.getPoidsParColis() != null && c.getPoidsParColis().signum() != 0)
+        || !estVenduAuKg(line)) {
+      return;
+    }
+    response.setValue("poidsTotalNet", poidsSaisiKg(line));
+  }
+
+  protected boolean estVenduAuKg(SaleOrderLine line) {
+    return line.getUnit() != null && "KG".equalsIgnoreCase(String.valueOf(line.getUnit().getName()).trim());
+  }
+
+  protected BigDecimal poidsSaisiKg(SaleOrderLine line) {
+    return (line.getQty() == null ? BigDecimal.ZERO : line.getQty()).setScale(3, RoundingMode.HALF_UP);
   }
 }

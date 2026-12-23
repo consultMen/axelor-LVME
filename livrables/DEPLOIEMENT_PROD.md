@@ -23,6 +23,10 @@
   attendu : `0.4200 | 0.5500 | 4 | t | t | 4 | t | t`. Code (même war) : LvmeTransportService,
   LvmeTransportController, SaleOrderLineController ; champs SaleOrder.transportInclusPrix,
   SaleOrderLine.coutPortKg / surcoutTransport, Company.tarifTransportKg / tarifTransportCorseKg.
+- `livrables/PROD_142_poids_conditionnement_sans_poids.sql` : ligne de vente dont le conditionnement n'a pas de
+  poids par colis (ex. « POIDS PESE ») et vendue au KG → poids = quantité saisie (avant : 0). Conditionnements avec
+  poids par colis inchangés. Code (même war) : SaleOrderLineController.computePackaging / poidsDepuisQuantite.
+  Relançable ; contrôle attendu : `1 | t | 0`.
 
 Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
 - Code (recompiler le war) : « Générer cmde fournisseur » ne propose que les fournisseurs des produits
