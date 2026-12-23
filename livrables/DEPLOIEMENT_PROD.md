@@ -16,6 +16,13 @@
   d'approche au kg (LvmePrixRevientService, appelé dans StockMoveServiceSupplychainImpl.realizeStockMove).
 - `livrables/PROD_140_prix_revient_lots_recus.sql` : même calcul, une fois, pour les lots déjà reçus dans LVME avec
   un PR à 0 (hors reprise GESCOM). Relançable ; contrôle attendu : `lignes_sans_pr = 0`.
+- `livrables/PROD_141_frais_transport.sql` (REC-037, frais de transport) — **à lancer AVANT de démarrer le
+  nouveau war** (il ajoute des colonnes). Tarifs société 0,42 €/kg et Corse 0,55 €/kg ; coût port/kg proposé au
+  choix du client ; ajouté au P.R. net des lignes (marge) ; case « Transport inclus dans les prix » cochée d'office
+  pour les supermarchés (coût ajouté au prix unitaire, donc facturé avec le produit). Relançable ; contrôle
+  attendu : `0.4200 | 0.5500 | 4 | t | t | 4 | t | t`. Code (même war) : LvmeTransportService,
+  LvmeTransportController, SaleOrderLineController ; champs SaleOrder.transportInclusPrix,
+  SaleOrderLine.coutPortKg / surcoutTransport, Company.tarifTransportKg / tarifTransportCorseKg.
 
 Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
 - Code (recompiler le war) : « Générer cmde fournisseur » ne propose que les fournisseurs des produits

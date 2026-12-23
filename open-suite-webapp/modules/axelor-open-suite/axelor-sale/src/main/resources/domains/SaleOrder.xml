@@ -84,6 +84,9 @@
       nullable="true"/>
     <boolean name="portPaye" title="Port Payé"/>
     <decimal name="coutPortKg" title="Coût port/kg (€/kg)" precision="10" scale="4"/>
+    <!-- LVME REC-037 : coût du transport ajouté automatiquement au prix unitaire des lignes
+      (coché d'office pour les clients supermarchés, modifiable par le commercial) -->
+    <boolean name="transportInclusPrix" title="Transport inclus dans les prix"/>
     <!-- LVME REC-009 : commande de réservation (stock bloqué, convertible en commande ferme) -->
     <boolean name="isReservation" title="Réservation"/>
     <many-to-one name="reservationValidatedBy" ref="com.axelor.auth.db.User"

@@ -452,6 +452,12 @@ public class SaleOrderLineController {
 
         response.setValue("tauxRFA", tauxRFA);
         response.setValue("tauxCommission", tauxComm);
+        // LVME REC-037 : coût du transport de la ligne (prix négocié, sinon commande)
+        java.math.BigDecimal coutPort =
+            Beans.get(com.axelor.apps.supplychain.service.LvmeTransportService.class)
+                .coutPortLigne(saleOrder, line.getProduct());
+        response.setValue("coutPortKg", coutPort);
+        line.setCoutPortKg(coutPort);
       }
     } catch (Exception e) {
       TraceBackService.trace(response, e);
@@ -556,8 +562,14 @@ public class SaleOrderLineController {
                   .add(tauxComm)
                   .divide(new java.math.BigDecimal("100"), 6, java.math.RoundingMode.HALF_UP));
 
+      // LVME REC-037 : + coût du transport au kg
+      java.math.BigDecimal coutPort =
+          line.getCoutPortKg() != null ? line.getCoutPortKg() : java.math.BigDecimal.ZERO;
       java.math.BigDecimal prixRevientNet =
-          pr.add(fraisCong).multiply(coefficient).setScale(4, java.math.RoundingMode.HALF_UP);
+          pr.add(fraisCong)
+              .multiply(coefficient)
+              .add(coutPort)
+              .setScale(4, java.math.RoundingMode.HALF_UP);
 
       response.setValue("prixRevientNet", prixRevientNet);
 
@@ -706,8 +718,14 @@ public class SaleOrderLineController {
                   .add(tauxComm)
                   .divide(new java.math.BigDecimal("100"), 6, java.math.RoundingMode.HALF_UP));
 
+      // LVME REC-037 : + coût du transport au kg
+      java.math.BigDecimal coutPort =
+          lineDb.getCoutPortKg() != null ? lineDb.getCoutPortKg() : java.math.BigDecimal.ZERO;
       prixRevientNet =
-          pr.add(fraisCong).multiply(coefficient).setScale(4, java.math.RoundingMode.HALF_UP);
+          pr.add(fraisCong)
+              .multiply(coefficient)
+              .add(coutPort)
+              .setScale(4, java.math.RoundingMode.HALF_UP);
 
       response.setValue("prixRevientNet", prixRevientNet);
 
@@ -874,7 +892,8 @@ public class SaleOrderLineController {
                       + "frais_congelation = :frais, "
                       + "sub_total_gross_margin = :marge, "
                       + "sub_margin_rate = :tauxMarge, "
-                      + "sub_total_markup = :markup "
+                      + "sub_total_markup = :markup, "
+                      + "cout_port_kg = :coutPort "
                       + "WHERE id = :id")
               .setParameter("pr", pr)
               .setParameter("prNet", prixRevientNet)
@@ -882,6 +901,9 @@ public class SaleOrderLineController {
               .setParameter("marge", margeBrute)
               .setParameter("tauxMarge", tauxMarge)
               .setParameter("markup", tauxMarkup)
+              .setParameter(
+                  "coutPort",
+                  line.getCoutPortKg() != null ? line.getCoutPortKg() : java.math.BigDecimal.ZERO)
               .setParameter("id", line.getId())
               .executeUpdate();
 

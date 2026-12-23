@@ -94,9 +94,15 @@
     <!-- M9 - Prix de Revient unitaire issu du lot sélectionné -->
     <decimal name="prixRevient" title="Prix de Revient (€/kg)" precision="20" scale="4"
       readonly="true" help="Prix de revient unitaire du lot, issu de la réception fournisseur"/>
-    <!-- M2 - Prix de Revient Net (formule N7 spec) -->
+    <!-- M2 - Prix de Revient Net (formule N7 spec) + coût du transport (REC-037) -->
     <decimal name="prixRevientNet" title="P.R. Net (\u20ac/kg)" precision="20" scale="4"
-      readonly="true" help="(PR + Frais Cong\u00e9lation) \u00d7 (1 + (RFA + Commission) / 100)"/>
+      readonly="true"
+      help="(PR + Frais Cong\u00e9lation) \u00d7 (1 + (RFA + Commission) / 100) + Co\u00fbt port/kg"/>
+    <!-- LVME REC-037 : coût du transport au kg de la ligne (prix négocié client-produit, sinon celui de la
+      commande) ; ajouté au P.R. net, donc déduit de la marge -->
+    <decimal name="coutPortKg" title="Co\u00fbt port/kg" precision="10" scale="4"/>
+    <!-- LVME REC-037 : part du prix unitaire ajoutée par « Transport inclus dans les prix » (€ par kg) -->
+    <decimal name="surcoutTransport" title="Surco\u00fbt transport" precision="10" scale="4"/>
 
     <!-- Margins -->
     <decimal name="subTotalCostPrice" title="SubTotal cost price" precision="20" scale="3"/>

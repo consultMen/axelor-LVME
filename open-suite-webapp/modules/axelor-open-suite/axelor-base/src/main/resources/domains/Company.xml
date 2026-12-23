@@ -25,6 +25,12 @@
     <decimal name="fraisCongelation" title="Frais Cong\u00e9lation (\u20ac/kg/mois)"
       precision="20" scale="4" default="0"
       help="Taux unitaire de frais de congelation par mois apres les 3 premiers mois. Formule sur ligne de vente : (mois - 3)fraisCongelation"/>
+    <!-- LVME REC-037 : coût du transport au kg proposé sur les commandes clients (Corse : client en position
+      fiscale Corse ou livré dans un code postal 20xxx) -->
+    <decimal name="tarifTransportKg" title="Tarif transport standard (\u20ac/kg)" precision="10"
+      scale="4" default="0.42"/>
+    <decimal name="tarifTransportCorseKg" title="Tarif transport Corse (\u20ac/kg)" precision="10"
+      scale="4" default="0.55"/>
     <!-- Onglet Bank Details -->
     <many-to-one name="defaultBankDetails" ref="com.axelor.apps.base.db.BankDetails"
       title="Default Bank Account"/>
