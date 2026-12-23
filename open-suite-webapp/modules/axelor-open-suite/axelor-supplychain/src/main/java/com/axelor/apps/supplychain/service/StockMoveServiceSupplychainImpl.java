@@ -186,8 +186,10 @@ public class StockMoveServiceSupplychainImpl extends StockMoveServiceImpl
     LOG.debug("Stock move realization: {} ", stockMove.getStockMoveSeq());
     String newStockSeq = super.realizeStockMove(stockMove, check);
 
-    // LVME : « Saisie Réel » d'un arrivage : prix de revient saisi recopié dans le catalogue
+    // LVME : « Saisie Réel » d'un arrivage : prix de revient du lot calculé s'il est vide
+    // (prix d'achat en € au cours saisi + frais d'approche), puis recopié dans le catalogue
     // fournisseurs
+    Beans.get(LvmePrixRevientService.class).calculerDepuisArrivage(stockMove);
     Beans.get(LvmeCatalogueFournisseurService.class).majDepuisArrivage(stockMove);
 
     // LVME : livraison partielle, colis et marge de la ligne livrée au prorata de la qté réelle

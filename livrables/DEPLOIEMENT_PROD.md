@@ -11,6 +11,11 @@
   Factures clients à valider, Fiches clients à valider) ; compteur des n° de tiers recalé. Écrans seulement.
   Contrôle attendu : `t | t | 2 | 3 | 3 | 3 | 8`. Puis `sudo systemctl restart axelor-tomcat` (actions en cache).
   Ensuite : créer le compte de Valérie (Administration > Utilisateurs) avec le groupe « Comptabilité ».
+- Code (recompiler le war) : à la « Saisie Réel » d'un arrivage, le prix de revient du lot est calculé s'il est vide :
+  prix d'achat en € par unité de stock (prix en devise ÷ « Cours » saisi sur l'arrivage, sinon taux Axelor) + frais
+  d'approche au kg (LvmePrixRevientService, appelé dans StockMoveServiceSupplychainImpl.realizeStockMove).
+- `livrables/PROD_140_prix_revient_lots_recus.sql` : même calcul, une fois, pour les lots déjà reçus dans LVME avec
+  un PR à 0 (hors reprise GESCOM). Relançable ; contrôle attendu : `lignes_sans_pr = 0`.
 
 Déjà en prod : jusqu'à PROD_132 (22/12/2026). À livrer :
 - Code (recompiler le war) : « Générer cmde fournisseur » ne propose que les fournisseurs des produits
