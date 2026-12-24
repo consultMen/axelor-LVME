@@ -62,6 +62,20 @@
       (COALESCE(nb_colis_stock, 0) - COALESCE(nb_colis_cdes, 0))
       ]]>
     </decimal>
+    <!-- LVME (réunion du 23/12/2026) : colis pris par des réservations (commandes « Réservation » non
+         encore converties en commande ferme), compris dans « Nb colis cdes » -->
+    <decimal name="nbColisReserves" title="Colis réservés" precision="20" scale="3" formula="true">
+      <![CDATA[
+      (SELECT COALESCE(ROUND(SUM(sml.qty) / NULLIF(qty_per_colis, 0), 3), 0)
+         FROM stock_stock_move_line sml
+         JOIN stock_stock_move sm ON sm.id = sml.stock_move
+         JOIN sale_sale_order_line sol ON sol.id = sml.sale_order_line
+         JOIN sale_sale_order so ON so.id = sol.sale_order
+        WHERE so.is_reservation = 't' AND sm.type_select = 2 AND sm.status_select = 2
+          AND sml.tracking_number = tracking_number_id
+          AND COALESCE(sml.from_stock_location, sm.from_stock_location) = stock_location_id)
+      ]]>
+    </decimal>
     <boolean name="lotVerifie" column="lot_verifie" title="Vérif"/>
     <boolean name="lotArchive" column="lot_archive" title="Lot archivé"/>
   </entity>

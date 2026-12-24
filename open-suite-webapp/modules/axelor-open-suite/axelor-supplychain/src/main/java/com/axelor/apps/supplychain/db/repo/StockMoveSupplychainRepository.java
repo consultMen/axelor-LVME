@@ -51,9 +51,30 @@ public class StockMoveSupplychainRepository extends StockMoveManagementRepositor
 
   @Override
   public StockMove save(StockMove stockMove) {
+    copyDepartureDateFromPurchaseOrder(stockMove);
     StockMove saved = super.save(stockMove);
     syncNatureToPurchaseOrders(saved);
     return saved;
+  }
+
+  /**
+   * LVME (réunion du 23/12/2026) : l'arrivage reprend la date de départ de sa commande fournisseur
+   * tant qu'elle n'a pas été saisie sur l'arrivage. La date d'arrivée n'est pas touchée.
+   */
+  protected void copyDepartureDateFromPurchaseOrder(StockMove stockMove) {
+    if (stockMove == null
+        || stockMove.getSupplierShipmentDate() != null
+        || stockMove.getTypeSelect() == null
+        || stockMove.getTypeSelect() != StockMoveRepository.TYPE_INCOMING
+        || Boolean.TRUE.equals(stockMove.getIsReversion())
+        || stockMove.getPurchaseOrderSet() == null) {
+      return;
+    }
+    stockMove.getPurchaseOrderSet().stream()
+        .map(com.axelor.apps.purchase.db.PurchaseOrder::getSupplierShipmentDate)
+        .filter(java.util.Objects::nonNull)
+        .findFirst()
+        .ifPresent(stockMove::setSupplierShipmentDate);
   }
 
   /**
