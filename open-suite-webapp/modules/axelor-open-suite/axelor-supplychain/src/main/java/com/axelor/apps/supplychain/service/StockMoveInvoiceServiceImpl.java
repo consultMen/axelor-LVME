@@ -311,6 +311,11 @@ public class StockMoveInvoiceServiceImpl implements StockMoveInvoiceService {
 
       invoice.setAddressStr(
           Beans.get(AddressService.class).computeAddressStr(invoice.getAddress()));
+      // LVME : incoterm de l'arrivage (repris de la commande d'achat) sur la facture fournisseur
+      if (appStockService.getAppStock().getIsIncotermEnabled()) {
+        invoice.setIncoterm(
+            stockMove.getIncoterm() != null ? stockMove.getIncoterm() : purchaseOrder.getIncoterm());
+      }
 
       if (invoice != null) {
         Set<StockMove> stockMoveSet = invoice.getStockMoveSet();
